@@ -1,0 +1,28 @@
+<h1>My Projects</h1>
+
+@if ((isLoading)) {
+    <p>Loading Projects... </p>
+}
+
+@if (errorMessage) {
+    <p> {{errorMessage}} </p>
+}
+
+@if (!isLoading && !errorMessage) {
+    @if(projects.length === 0) {
+        <p>You don't have any projects yet.</p>
+    }
+
+    @for (project of projects; track project.projectId){
+        <div>
+            <h3>{{ project.name }}</h3>
+            <p>{{ project.description }}</p>
+            <p>Status: {{project.status}}</p>
+            <p>Role: {{project.myRole}}</p>
+
+            @if (project.dueDate) {
+                <p>Due date: {{project.dueDate}}</p>
+            }
+        </div>
+    }
+}

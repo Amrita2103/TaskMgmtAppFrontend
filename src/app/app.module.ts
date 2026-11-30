@@ -1,4 +1,10 @@
-import { NgModule, inject, provideAppInitializer, provideBrowserGlobalErrorListeners,provideZoneChangeDetection} from '@angular/core';
+import {
+  NgModule,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
@@ -9,11 +15,21 @@ import { SignupComponent } from './Components/signup/signup.component';
 import { HomeComponent } from './Components/home/home.component';
 import { AuthService } from './services/auth.service';
 import { authInterceptor } from './interceptors/auth.interceptor';
-import { AppRoutingModule } from './app-routing.module'; 
-
+import { csrfInterceptor } from './interceptors/csrf.interceptor';
+import { MainLayoutComponent } from './Components/main-layout/main-layout.component';
+import { SidebarComponent } from './Components/sidebar/sidebar.component';
+import { HeaderComponent } from './Components/header/header.component';
 
 @NgModule({
-  declarations: [App, LoginComponent, SignupComponent, HomeComponent],
+  declarations: [
+    App,
+    LoginComponent,
+    SignupComponent,
+    HomeComponent,
+    MainLayoutComponent,
+    SidebarComponent,
+    HeaderComponent,
+  ],
   imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
   providers: [
     provideBrowserGlobalErrorListeners(),

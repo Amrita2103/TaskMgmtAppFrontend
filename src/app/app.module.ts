@@ -19,6 +19,7 @@ import { csrfInterceptor } from './interceptors/csrf.interceptor';
 import { MainLayoutComponent } from './Components/main-layout/main-layout.component';
 import { SidebarComponent } from './Components/sidebar/sidebar.component';
 import { HeaderComponent } from './Components/header/header.component';
+import { TemplatesComponent } from './Components/templates/templates.component';
 
 @NgModule({
   declarations: [
@@ -29,6 +30,7 @@ import { HeaderComponent } from './Components/header/header.component';
     MainLayoutComponent,
     SidebarComponent,
     HeaderComponent,
+    TemplatesComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
   providers: [

@@ -4,7 +4,7 @@ export type ProjectRole = 'Member' | 'Admin';
 export interface Project{
     projectId: number;
     name: string;
-    description: string;
+    description: string | null;
     templateId: number;
     status: ProjectStatus;
     dueDate: string|null;

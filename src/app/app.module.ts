@@ -19,7 +19,6 @@ import { csrfInterceptor } from './interceptors/csrf.interceptor';
 import { MainLayoutComponent } from './Components/main-layout/main-layout.component';
 import { SidebarComponent } from './Components/sidebar/sidebar.component';
 import { HeaderComponent } from './Components/header/header.component';
-import { ProjectsComponent } from './Components/projects/projects.component';
 
 @NgModule({
   declarations: [
@@ -30,7 +29,6 @@ import { ProjectsComponent } from './Components/projects/projects.component';
     MainLayoutComponent,
     SidebarComponent,
     HeaderComponent,
-    ProjectsComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
   providers: [

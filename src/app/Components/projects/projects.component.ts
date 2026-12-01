@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { Project } from '../../models/project-model';
 import { ProjectService } from '../../services/project.service';
 
@@ -9,9 +9,9 @@ import { ProjectService } from '../../services/project.service';
   templateUrl: './projects.component.html',
 })
 export class ProjectsComponent implements OnInit{
-  projects: Project[] = [];
-  isLoading = false;
-  errorMessage = '';
+  projects = signal<Project[]>([]);
+  isLoading = signal(false);
+  errorMessage = signal('');
 
   constructor(private readonly projectService: ProjectService) {}
 
@@ -20,17 +20,17 @@ export class ProjectsComponent implements OnInit{
   }
 
   loadProjects(): void {
-    this.isLoading = true;
-    this.errorMessage = '';
+    this.isLoading.set(true);
+    this.errorMessage.set('');
 
     this.projectService.getMyProjects().subscribe({
       next: (projects) => {
-        this.projects = projects;
-        this.isLoading = false;
+        this.projects.set(projects);
+        this.isLoading.set(false);
       },
       error: (error) => {
         this.errorMessage = error.error?.detail ?? 'Unable to load projects';
-        this.isLoading = false;
+        this.isLoading.set(false);
       }
     })
   }

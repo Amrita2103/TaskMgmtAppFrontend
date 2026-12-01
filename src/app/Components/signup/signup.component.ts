@@ -9,7 +9,7 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
-import { ApiProblem } from '../../models/auth.models';
+import { ApiProblem } from '../../models/auth-models';
 import { AuthService } from '../../services/auth.service';
 
 function notBlank(control: AbstractControl): ValidationErrors | null {

@@ -4,7 +4,7 @@ import { Observable, finalize, firstValueFrom, shareReplay, tap } from 'rxjs';
 import { LoginRequest } from '../models/login-request';
 import { SignupRequest } from '../models/signup-request';
 import { loginResponse } from '../models/login-response';
-import { AuthResponse, UserProfile } from '../models/auth.models';
+import { AuthResponse, UserProfile } from '../models/auth-models';
 import { environment } from '../../environments/environment';
 
 // export interface AuthUser {

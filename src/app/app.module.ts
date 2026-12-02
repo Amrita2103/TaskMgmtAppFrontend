@@ -20,6 +20,9 @@ import { MainLayoutComponent } from './Components/main-layout/main-layout.compon
 import { SidebarComponent } from './Components/sidebar/sidebar.component';
 import { HeaderComponent } from './Components/header/header.component';
 import { TemplatesComponent } from './Components/templates/templates.component';
+import { TemplateCreateComponent } from './Components/template-create/template-create.component';
+import { TemplateDetailsComponent } from './Components/template-details/template-details.component';
+import { CommonModule } from '@angular/common';
 
 @NgModule({
   declarations: [
@@ -31,6 +34,8 @@ import { TemplatesComponent } from './Components/templates/templates.component';
     SidebarComponent,
     HeaderComponent,
     TemplatesComponent,
+    TemplateCreateComponent,
+    TemplateDetailsComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
   providers: [

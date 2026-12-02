@@ -7,6 +7,8 @@ import { authGuard, guestGuard } from './guards/auth.guard';
 import { MainLayoutComponent } from './Components/main-layout/main-layout.component';
 import { ProjectsComponent } from './Components/projects/projects.component';
 import { TemplatesComponent } from './Components/templates/templates.component';
+import { TemplateCreateComponent } from './Components/template-create/template-create.component';
+import { TemplateDetailsComponent } from './Components/template-details/template-details.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent, canActivate: [guestGuard] },
@@ -16,6 +18,8 @@ const routes: Routes = [
       {path: 'home', component: HomeComponent},
       {path: 'projects', component: ProjectsComponent,},
       {path: 'templates', component: TemplatesComponent,},
+      {path: 'templates/create', component: TemplateCreateComponent,},
+      {path: 'templates/:templateId', component: TemplateDetailsComponent},
       {path: '', redirectTo: 'home', pathMatch: 'full',}
     ]
   },

@@ -1,0 +1,70 @@
+<h1>Create Template</h1>
+
+<form [formGroup]="templateForm" (ngSubmit)="createTemplate()">
+  <div>
+    <label for="templateName">Template Name</label>
+    <input
+      id="templateName"
+      type="text"
+      formControlName="name"
+      placeholder="Enter template name"
+    />
+    @if (templateForm.controls.name.touched && templateForm.controls.name.hasError('required')) {
+      <p>Template name is required.</p>
+    }
+    @if (templateForm.controls.name.hasError('maxlength')) {
+      <p>Maximum 100 characters allowed.</p>
+    }
+  </div>
+
+  <div>
+    <label for="templateDescription">Description</label>
+    <textarea
+      id="templateDescription"
+      formControlName="description"
+      placeholder="Enter description"
+    ></textarea>
+    @if (templateForm.controls.description.hasError('maxlength')) {
+      <p>Maximum 500 characters allowed.</p>
+    }
+  </div>
+
+  <h2>Columns</h2>
+
+  <div formArrayName="columns">
+    @for (column of columns.controls; track $index; let i = $index) {
+      <div [formGroupName]="i">
+        <h3>Column {{ i + 1 }}</h3>
+
+        <label>Column Name</label>
+        <input type="text" formControlName="name" placeholder="Enter column name" />
+        @if (column.controls.name.touched && column.controls.name.hasError('required')) {
+          <p>Column name is required.</p>
+        }
+        @if (column.controls.name.hasError('maxlength')) {
+          <p>Maximum 100 characters allowed.</p>
+        }
+
+        <label>Column Description</label>
+        <input type="text" formControlName="description" placeholder="Optional description" />
+        @if (column.controls.description.hasError('maxlength')) {
+          <p>Maximum 500 characters allowed.</p>
+        }
+
+        <button type="button" (click)="removeColumn(i)" [disabled]="columns.length <= 1">
+          Remove Column
+        </button>
+      </div>
+    }
+  </div>
+
+  <button type="button" (click)="addColumn()">Add Column</button>
+
+  @if (errorMessage()) {
+    <p>{{ errorMessage() }}</p>
+  }
+
+  <button type="submit" [disabled]="isSubmitting()">
+    {{ isSubmitting() ? 'Creating...' : 'Create Template' }}
+  </button>
+</form>

@@ -1,23 +1,33 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, Service } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { KanbanTemplate} from '../models/kanban-templates-model';
 import { environment } from '../../environments/environment';
+import {
+  CreateKanbanTemplateRequest,
+  KanbanTemplate,
+} from '../models/kanban-templates-model';
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root',
 })
-
 export class KanbanTemplateService {
-    private readonly apiUrl = `${environment.apiUrl}/kanban-templates`;
+  private readonly apiUrl = `${environment.apiUrl}/kanban-templates`;
 
-    constructor(private readonly http:HttpClient){    }
+  constructor(private readonly http: HttpClient) {}
 
-    getAllTemplates(): Observable<KanbanTemplate[]>{
-        return this.http.get<KanbanTemplate[]>(this.apiUrl);
-    }
+  getAllTemplates(): Observable<KanbanTemplate[]> {
+    return this.http.get<KanbanTemplate[]>(this.apiUrl);
+  }
 
-    getTemplateById(templateId: number): Observable<KanbanTemplate> {
-        return this.http.get<KanbanTemplate>(`${this.apiUrl}/${templateId}`);
-    }
+  getTemplateById(templateId: number): Observable<KanbanTemplate> {
+    return this.http.get<KanbanTemplate>(`${this.apiUrl}/${templateId}`);
+  }
+
+  createTemplate(request: CreateKanbanTemplateRequest): Observable<{ templateId: number }> {
+    return this.http.post<{ templateId: number }>(this.apiUrl, request);
+  }
+
+  deleteTemplate(templateId: number): Observable<void>{
+    return this.http.delete<void>(`${this.apiUrl}/${templateId}`);
+  }
 }

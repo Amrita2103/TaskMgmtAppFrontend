@@ -1,0 +1,48 @@
+<button type="button" (click)="goBack()">
+  Back to Templates
+</button>
+
+
+@if (isLoading()) {
+  <p>Loading template...</p>
+}
+
+
+@if (errorMessage()) {
+  <p>{{ errorMessage() }}</p>
+}
+
+
+@if (template(); as currentTemplate) {
+
+
+  <h1>{{ currentTemplate.name }}</h1>
+
+
+  <p>
+    {{ currentTemplate.description || 'No description available.' }}
+  </p>
+
+
+  <p>Created: {{ currentTemplate.createdAt | date }}</p>
+
+
+  <h2>Columns</h2>
+
+
+  @for (
+    column of currentTemplate.columns;
+    track column.templateColumnId
+  ) {
+    <div>
+      <h3>{{ column.position }}. {{ column.name }}</h3>
+
+
+      <p>
+        {{ column.description || 'No description available.' }}
+      </p>
+    </div>
+  }
+
+
+}

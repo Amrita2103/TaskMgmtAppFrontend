@@ -8,6 +8,10 @@
     <p>{{errorMessage()}}</p>
 }
 
+@if (deleteError()) {
+    <p>{{deleteError()}}</p>
+}
+
 @if (!isLoading() && !errorMessage()) {
     @if(templates().length === 0) {
         <p>You don't have any templates yet.</p>
@@ -17,12 +21,18 @@
         <div>
             <h3>{{ template.name }}</h3>
             <p>{{ template.description }}</p>
-            <p>Columns: {{template.columns.length}}</p>
+            <p>columns: {{template.columns.length}}</p>
             <ul>
                 @for (column of template.columns; track column.templateColumnId){
                     <li>{{column.position}}.{{column.name}}</li>
                 }
             </ul>
+            <button type = "button" [routerLink]="['/templates', template.templateId]">View Details</button>
+            <button type="button" (click)="deleteTemplate(template.templateId)" [disabled]="deletingTemplateId() === template.templateId">
+                {{
+                    deletingTemplateId() === template.templateId ? 'Deleting..' : 'Delete'
+                }}
+            </button>
         </div>
     }
 }

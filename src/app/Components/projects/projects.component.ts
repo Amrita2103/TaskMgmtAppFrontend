@@ -1,4 +1,5 @@
 import { Component, OnInit, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { Project } from '../../models/project-model';
 import { ProjectService } from '../../services/project.service';
 
@@ -13,7 +14,10 @@ export class ProjectsComponent implements OnInit{
   isLoading = signal(false);
   errorMessage = signal('');
 
-  constructor(private readonly projectService: ProjectService) {}
+  constructor(
+    private readonly projectService: ProjectService,
+    private readonly router: Router,
+  ) {}
 
   ngOnInit(): void {
     this.loadProjects();
@@ -33,5 +37,9 @@ export class ProjectsComponent implements OnInit{
         this.isLoading.set(false);
       }
     })
+  }
+
+  openBoard(projectId: number): void {
+    this.router.navigate(['/projects', projectId, 'board']);
   }
 }

@@ -1,0 +1,38 @@
+.templates-page {
+  max-width: 1000px;
+}
+
+h1 {
+  margin: 0;
+  color: #111827;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.template-card {
+  margin-bottom: 14px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.template-card h3 {
+  margin: 0 0 8px;
+  color: #111827;
+}
+
+.template-card p {
+  color: #6b7280;
+}
+
+.template-card button {
+  margin: 8px 8px 0 0;
+}

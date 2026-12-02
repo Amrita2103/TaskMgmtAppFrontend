@@ -1,0 +1,46 @@
+.template-form {
+  max-width: 720px;
+}
+
+h1,
+h2,
+h3 {
+  color: #111827;
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0 0 24px;
+}
+
+h2 {
+  margin: 28px 0 16px;
+  font-size: 1.15rem;
+}
+
+h3 {
+  margin: 0 0 14px;
+  font-size: 1rem;
+}
+
+form > div,
+[formGroupName] {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  color: #374151;
+  font-size: 0.9rem;
+}
+
+[formGroupName] {
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+button {
+  margin: 6px 8px 0 0;
+}

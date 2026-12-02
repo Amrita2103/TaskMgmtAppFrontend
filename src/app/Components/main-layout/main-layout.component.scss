@@ -1,0 +1,15 @@
+.app-layout {
+    display: flex;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.app-layout > .main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.app-layout main.main-content {
+    box-sizing: border-box;
+    padding: 24px;
+}

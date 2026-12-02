@@ -1,0 +1,35 @@
+.template-details {
+  max-width: 720px;
+}
+
+button {
+  margin-bottom: 24px;
+}
+
+h1,
+h2,
+h3 {
+  color: #111827;
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0 0 12px;
+}
+
+.column-card {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.column-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.column-card p,
+.template-details > p {
+  color: #6b7280;
+}

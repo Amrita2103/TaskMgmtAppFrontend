@@ -1,3 +1,4 @@
+<div class="projects-page">
 <h1>My Projects</h1>
 
 @if (isLoading()) { <p>Loading Projects...</p> }
@@ -10,8 +11,13 @@
     }
 
     @for (project of projects(); track project.projectId){
-        <div>
-            <h3>{{ project.name }}</h3>
+        <div class="project-card">
+            <div class="project-card-heading">
+                <h3>{{ project.name }}</h3>
+                <button type="button" (click)="openBoard(project.projectId)">
+                    View Board
+                </button>
+            </div>
             <p>{{ project.description }}</p>
             <p>Status: {{project.status}}</p>
             <p>Role: {{project.myRole}}</p>
@@ -22,3 +28,4 @@
         </div>
     }
 }
+</div>

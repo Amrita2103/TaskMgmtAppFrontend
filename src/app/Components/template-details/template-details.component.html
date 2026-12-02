@@ -1,3 +1,4 @@
+<div class="template-details">
 <button type="button" (click)="goBack()">
   Back to Templates
 </button>
@@ -34,7 +35,7 @@
     column of currentTemplate.columns;
     track column.templateColumnId
   ) {
-    <div>
+    <div class="column-card">
       <h3>{{ column.position }}. {{ column.name }}</h3>
 
 
@@ -46,3 +47,5 @@
 
 
 }
+
+</div>

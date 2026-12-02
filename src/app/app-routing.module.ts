@@ -10,6 +10,7 @@ import { TemplatesComponent } from './Components/templates/templates.component';
 import { TemplateCreateComponent } from './Components/template-create/template-create.component';
 import { TemplateDetailsComponent } from './Components/template-details/template-details.component';
 import { BoardComponent } from './Components/board/board.component';
+import { BoardsComponent } from './Components/boards/boards.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent, canActivate: [guestGuard] },
@@ -19,6 +20,7 @@ const routes: Routes = [
       {path: 'home', component: HomeComponent},
       {path: 'projects', component: ProjectsComponent,},
       {path: 'templates', component: TemplatesComponent,},
+      {path: 'boards', component: BoardsComponent},
       {path: 'templates/create', component: TemplateCreateComponent,},
       {path: 'templates/:templateId', component: TemplateDetailsComponent},
       {path: 'projects/:projectId/board', component: BoardComponent},

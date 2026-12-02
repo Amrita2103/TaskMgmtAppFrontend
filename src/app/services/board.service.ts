@@ -10,15 +10,20 @@ import { Task } from '../models/task-model';
 })
 
 export class BoardService {
-    private readonly apiUrl = `${environment.apiUrl}/projects`;
+    private readonly boardsApiUrl = `${environment.apiUrl}/boards`;
+    private readonly projectsApiUrl = `${environment.apiUrl}/projects`;
 
     constructor(private readonly http:HttpClient) {    }
 
     getMyBoard(projectId: number): Observable<Board>{
-        return this.http.get<Board>(`${this.apiUrl}/${projectId}/boards/me`);
+        return this.http.get<Board>(`${this.projectsApiUrl}/${projectId}/boards/me`);
     }
     getMyTasks(projectId: number): Observable<Task[]>{
-        return this.http.get<Task[]>(`${this.apiUrl}/${projectId}/tasks`);
+        return this.http.get<Task[]>(`${this.projectsApiUrl}/${projectId}/tasks`);
+    }
+
+    getMyBoards(): Observable<Board[]> {
+        return this.http.get<Board[]>(this.boardsApiUrl);
     }
 }
 

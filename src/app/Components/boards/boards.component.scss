@@ -1,0 +1,41 @@
+.boards-page {
+  max-width: 1000px;
+}
+
+.page-heading {
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0;
+  color: #111827;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.board-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.board-card h3 {
+  margin: 0 0 8px;
+  color: #111827;
+  font-size: 1rem;
+}
+
+.board-card p {
+  margin: 5px 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.error-message {
+  color: #991b1b;
+}

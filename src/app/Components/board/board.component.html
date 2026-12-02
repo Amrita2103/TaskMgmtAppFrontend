@@ -1,0 +1,61 @@
+@if (isLoading()) {
+  <p>Loading board...</p>
+}
+
+
+@if (errorMessage()) {
+  <p>{{ errorMessage() }}</p>
+}
+
+
+@if (!isLoading() && board(); as currentBoard) {
+  <div class="board-header">
+    <h1>{{ currentBoard.name }}</h1>
+
+
+    @if (currentBoard.description) {
+      <p>{{ currentBoard.description }}</p>
+    }
+  </div>
+
+
+  <div class="board-columns">
+    @for (column of currentBoard.columns; track column.boardColumnId) {
+      <section class="board-column">
+        <div class="column-header">
+          <h3>{{ column.name }}</h3>
+          <span>{{ getTasksForColumn(column.boardColumnId).length }}</span>
+        </div>
+
+
+        @if (column.description) {
+          <p>{{ column.description }}</p>
+        }
+
+
+        @for (task of getTasksForColumn(column.boardColumnId); track task.taskId) {
+          <article class="task-card">
+            <h4>{{ task.title }}</h4>
+
+
+            @if (task.description) {
+              <p>{{ task.description }}</p>
+            }
+
+
+            <span class="task-priority">{{ task.priority }}</span>
+
+
+            @if (task.dueDate) {
+              <p>Due: {{ task.dueDate }}</p>
+            }
+          </article>
+        } @empty {
+          <p>No tasks in this column.</p>
+        }
+      </section>
+    } @empty {
+      <p>This board has no columns.</p>
+    }
+  </div>
+}

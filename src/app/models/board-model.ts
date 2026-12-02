@@ -1,0 +1,16 @@
+export interface BoardColumn {
+    boardColumnId: number;
+    name: string;
+    description: string | null;
+    position: number;
+}
+
+export interface Board {
+    boardId: number;
+    templateId: number;
+    name: string;
+    description: string | null;
+    createdAt: string;
+    updatedAt: string;
+    columns: BoardColumn[];
+}

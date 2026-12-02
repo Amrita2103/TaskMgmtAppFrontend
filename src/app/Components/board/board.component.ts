@@ -3,7 +3,7 @@ import { Board } from '../../models/board-model';
 import { Task } from '../../models/task-model';
 import { ActivatedRoute } from '@angular/router';
 import { BoardService } from '../../services/board.service';
-import { forkJoin } from 'rxjs';
+import { map, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-board',
@@ -35,23 +35,34 @@ export class BoardComponent implements OnInit{
   loadBoard(projectId: number): void{
     this.isLoading.set(true);
     this.errorMessage.set('');
+    this.board.set(null);
+    this.tasks.set([]);
 
-    forkJoin({
-      board: this.boardService.getMyBoard(projectId),
-      tasks: this.boardService.getMyTasks(projectId)
-    }).subscribe({
-      next:(result) => {
-        this.board.set(result.board);
-        this.tasks.set(result.tasks);
+    this.boardService.getMyBoard(projectId).pipe(
+      switchMap((board) => this.boardService.getMyTasks(projectId).pipe(
+        map((tasks) => ({ board, tasks }))
+      ))
+    ).subscribe({
+      next: ({ board, tasks }) => {
+        this.board.set({
+          ...board,
+          columns: [...board.columns].sort((first, second) => first.position - second.position)
+        });
+        this.tasks.set(tasks);
         this.isLoading.set(false);
       },
-      error:(error) => {
-        this.errorMessage.set(
-          error.error?.detail ?? 'Unable to load the board'
-        );
+      error: (error) => {
+        this.errorMessage.set(this.getErrorMessage(error));
         this.isLoading.set(false);
       }
     });
+  }
+
+  private getErrorMessage(error: any): string {
+    return error?.error?.detail
+      ?? error?.error?.title
+      ?? error?.message
+      ?? 'Unable to load the board.';
   }
 
   getTasksForColumn(columnId: number): Task[] {

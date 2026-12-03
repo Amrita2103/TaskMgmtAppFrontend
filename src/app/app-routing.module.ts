@@ -11,6 +11,7 @@ import { TemplateCreateComponent } from './Components/template-create/template-c
 import { TemplateDetailsComponent } from './Components/template-details/template-details.component';
 import { BoardComponent } from './Components/board/board.component';
 import { BoardsComponent } from './Components/boards/boards.component';
+import { ProjectCreateComponent } from './Components/project-create/project-create.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent, canActivate: [guestGuard] },
@@ -24,7 +25,8 @@ const routes: Routes = [
       {path: 'templates/create', component: TemplateCreateComponent,},
       {path: 'templates/:templateId', component: TemplateDetailsComponent},
       {path: 'projects/:projectId/board', component: BoardComponent},
-      {path: '', redirectTo: 'home', pathMatch: 'full',}
+      {path: '', redirectTo: 'home', pathMatch: 'full',},
+      {path: 'projects/create', component: ProjectCreateComponent},
     ]
   },
   { path: '**', redirectTo: 'home' }

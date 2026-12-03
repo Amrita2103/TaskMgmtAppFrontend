@@ -1,1 +1,187 @@
-<p>project-create works!</p>
+<div class="project-create-page">
+
+    <h1>Create Project</h1>
+
+    @if (errorMessage()) {
+        <p class="error-message">
+            {{ errorMessage() }}
+        </p>
+    }
+
+    <form [formGroup]="projectForm"
+          (ngSubmit)="createProject()">
+
+        <!-- Project Name -->
+        <div class="form-group">
+
+            <label for="name">Project Name *</label>
+
+            <input
+                id="name"
+                type="text"
+                formControlName="name"
+                placeholder="Enter project name"
+                maxlength="200"
+            />
+
+            @if (projectForm.controls.name.touched) {
+
+                @if (projectForm.controls.name.hasError('required') ||
+                     projectForm.controls.name.hasError('pattern')) {
+                    <p class="error-message">
+                        Project name is required.
+                    </p>
+                }
+
+                @if (projectForm.controls.name.hasError('maxlength')) {
+                    <p class="error-message">
+                        Project name cannot exceed 200 characters.
+                    </p>
+                }
+            }
+
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+
+            <label for="description">Description</label>
+
+            <textarea
+                id="description"
+                formControlName="description"
+                placeholder="Enter project description"
+                rows="4"
+                maxlength="2000"
+            ></textarea>
+
+            @if (projectForm.controls.description.touched &&
+                 projectForm.controls.description.hasError('maxlength')) {
+                <p class="error-message">
+                    Description cannot exceed 2000 characters.
+                </p>
+            }
+
+        </div>
+
+        <!-- Kanban Template -->
+        <div class="form-group">
+
+            <label for="templateId">Kanban Template *</label>
+
+            @if (isLoadingTemplates()) {
+
+                <p>Loading templates...</p>
+
+            } @else if (templateError()) {
+
+                <p class="error-message">
+                    {{ templateError() }}
+                </p>
+
+                <button type="button" (click)="loadTemplates()">
+                    Retry
+                </button>
+
+            } @else if (templates().length === 0) {
+
+                <p>No Kanban templates available.</p>
+
+                <a routerLink="/templates/create">
+                    Create a Kanban Template
+                </a>
+
+            } @else {
+
+                <select id="templateId"
+                        formControlName="templateId">
+
+                    <option [ngValue]="0" disabled>
+                        Select a template
+                    </option>
+
+                    @for (template of templates();
+                          track template.templateId) {
+
+                        <option [ngValue]="template.templateId">
+                            {{ template.name }}
+                        </option>
+
+                    }
+
+                </select>
+
+                @if (projectForm.controls.templateId.touched &&
+                     projectForm.controls.templateId.invalid) {
+                    <p class="error-message">
+                        Please select a valid template.
+                    </p>
+                }
+            }
+
+        </div>
+
+        <!-- Project Status -->
+        <div class="form-group">
+
+            <label for="status">Status</label>
+
+            <select id="status" formControlName="status">
+
+                @for (status of statuses; track status) {
+
+                    <option [ngValue]="status">
+                        {{ status === 'InProgress'
+                            ? 'In Progress'
+                            : status }}
+                    </option>
+
+                }
+
+            </select>
+
+        </div>
+
+        <!-- Due Date -->
+        <div class="form-group">
+
+            <label for="dueDate">Due Date</label>
+
+            <input
+                id="dueDate"
+                type="date"
+                formControlName="dueDate"
+            />
+
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+
+            <button
+                type="submit"
+                [disabled]="isSubmitting() ||
+                            isLoadingTemplates() ||
+                            !!templateError() ||
+                            templates().length === 0">
+
+                {{ isSubmitting()
+                    ? 'Creating...'
+                    : 'Create Project' }}
+
+            </button>
+
+            <button
+                type="button"
+                (click)="cancel()"
+                [disabled]="isSubmitting()">
+
+                Cancel
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>

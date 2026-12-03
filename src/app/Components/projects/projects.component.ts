@@ -42,4 +42,7 @@ export class ProjectsComponent implements OnInit{
   openBoard(projectId: number): void {
     this.router.navigate(['/projects', projectId, 'board']);
   }
+  openCreateProject(): void {
+    this.router.navigate(['/projects/create']);
+}
 }

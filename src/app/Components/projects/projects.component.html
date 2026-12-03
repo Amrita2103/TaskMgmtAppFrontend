@@ -1,5 +1,13 @@
 <div class="projects-page">
-<h1>My Projects</h1>
+<div class="page-heading">
+
+    <h1>My Projects</h1>
+
+    <button type="button" (click)="openCreateProject()">
+    Create Project
+    </button>
+
+</div>
 
 @if (isLoading()) { <p>Loading Projects...</p> }
 @if (errorMessage()) { <p>{{ errorMessage() }}</p> }

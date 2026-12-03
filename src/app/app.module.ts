@@ -25,6 +25,8 @@ import { TemplateDetailsComponent } from './Components/template-details/template
 import { CommonModule } from '@angular/common';
 import { BoardComponent } from './Components/board/board.component';
 import { BoardsComponent } from './Components/boards/boards.component';
+import { ProjectsComponent } from './Components/projects/projects.component';
+import { ProjectCreateComponent } from './Components/project-create/project-create.component';
 
 @NgModule({
   declarations: [
@@ -40,6 +42,7 @@ import { BoardsComponent } from './Components/boards/boards.component';
     TemplateDetailsComponent,
     BoardComponent,
     BoardsComponent,
+    ProjectCreateComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
   providers: [

@@ -24,12 +24,12 @@ export interface ProjectRequest {
 
 // Response for a project in the trash
 export interface TrashedProject {
-    projectId: number;
-    name: string;
-    status: ProjectStatus;
-    deletedAt: string;
+  projectId: number;
+  name: string;
+  status: ProjectStatus;
+  deletedAt: string;
+  myRole: ProjectRole;
 }
-
 // Request for changing a project's Kanban template
 export interface UpdateProjectTemplateRequest {
     templateId: number;

@@ -1,0 +1,134 @@
+<div class="project-edit-page">
+
+  <div class="page-heading">
+    <h1>Edit Project</h1>
+    <p>Update your project information.</p>
+  </div>
+
+  @if (isLoading()) {
+    <p>Loading project details...</p>
+  }
+
+  @if (loadError()) {
+    <div class="error-message">
+      {{ loadError() }}
+    </div>
+
+    <button type="button" (click)="cancel()">
+      Back to Projects
+    </button>
+  }
+
+  @if (project() && !isLoading() && !loadError()) {
+
+    <form [formGroup]="projectForm"
+          (ngSubmit)="updateProject()">
+
+      <!-- Project Name -->
+      <div class="form-group">
+        <label for="name">Project Name *</label>
+
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="Enter project name"
+        />
+
+        @if (projectForm.controls.name.touched &&
+             projectForm.controls.name.invalid) {
+
+          <div class="field-error">
+
+            @if (projectForm.controls.name.hasError('required') ||
+                 projectForm.controls.name.hasError('pattern')) {
+              Project name is required.
+            }
+
+            @if (projectForm.controls.name.hasError('maxlength')) {
+              Project name cannot exceed 200 characters.
+            }
+
+          </div>
+        }
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description">Description</label>
+
+        <textarea
+          id="description"
+          formControlName="description"
+          placeholder="Enter project description"
+          rows="5"
+        ></textarea>
+
+        @if (projectForm.controls.description.touched &&
+             projectForm.controls.description.hasError('maxlength')) {
+
+          <div class="field-error">
+            Description cannot exceed 2000 characters.
+          </div>
+        }
+      </div>
+
+      <!-- Status -->
+      <div class="form-group">
+        <label for="status">Status *</label>
+
+        <select id="status" formControlName="status">
+
+          @for (status of statuses; track status) {
+            <option [ngValue]="status">
+              {{ status === 'InProgress' ? 'In Progress' : status }}
+            </option>
+          }
+
+        </select>
+      </div>
+
+      <!-- Due Date -->
+      <div class="form-group">
+        <label for="dueDate">Due Date</label>
+
+        <input
+          id="dueDate"
+          type="date"
+          formControlName="dueDate"
+        />
+      </div>
+
+      <!-- Backend submission errors -->
+      @if (errorMessage()) {
+        <div class="error-message">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <!-- Action Buttons -->
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="cancel()"
+          [disabled]="isSubmitting()">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="submit-button"
+          [disabled]="isSubmitting()">
+
+          {{ isSubmitting() ? 'Saving...' : 'Save Changes' }}
+
+        </button>
+
+      </div>
+
+    </form>
+  }
+
+</div>

@@ -27,6 +27,8 @@ import { BoardComponent } from './Components/board/board.component';
 import { BoardsComponent } from './Components/boards/boards.component';
 import { ProjectsComponent } from './Components/projects/projects.component';
 import { ProjectCreateComponent } from './Components/project-create/project-create.component';
+import { ProjectEditComponent } from './Components/project-edit/project-edit.component';
+import { ProjectTrashComponent } from './Components/project-trash/project-trash.component';
 
 @NgModule({
   declarations: [
@@ -43,6 +45,8 @@ import { ProjectCreateComponent } from './Components/project-create/project-crea
     BoardComponent,
     BoardsComponent,
     ProjectCreateComponent,
+    ProjectEditComponent,
+    ProjectTrashComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
   providers: [

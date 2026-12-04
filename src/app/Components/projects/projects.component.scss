@@ -57,3 +57,26 @@ h1 {
     cursor: pointer;
     font-size: 0.9rem;
 }
+
+.delete-button {
+  background: #fff;
+  color: #c62828;
+  border: 1px solid #c62828;
+  border-radius: 5px;
+  padding: 8px 14px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: #fff2f2;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.delete-error {
+  color: #c62828;
+  font-size: 14px;
+}

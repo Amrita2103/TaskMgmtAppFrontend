@@ -2,6 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Project } from '../../models/project-model';
 import { ProjectService } from '../../services/project.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-projects',
@@ -32,8 +33,8 @@ export class ProjectsComponent implements OnInit{
         this.projects.set(projects);
         this.isLoading.set(false);
       },
-      error: (error) => {
-        this.errorMessage = error.error?.detail ?? 'Unable to load projects';
+      error: (error: HttpErrorResponse) => {
+        this.errorMessage.set(error.error?.detail ?? 'Unable to load projects');
         this.isLoading.set(false);
       }
     })

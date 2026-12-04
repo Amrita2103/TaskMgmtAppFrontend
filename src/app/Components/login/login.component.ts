@@ -19,7 +19,7 @@ import { AuthService } from '../../services/auth.service';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent {
- 
+
   loginForm = new FormGroup({
     email: new FormControl('', {
       nonNullable: true,
@@ -63,7 +63,6 @@ export class LoginComponent {
         })
       )
       .subscribe({
-
         next: (response) => {
 
           if (!response.accessToken) {

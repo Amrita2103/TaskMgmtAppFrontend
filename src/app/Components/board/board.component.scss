@@ -67,3 +67,17 @@
   font-size: 0.8rem;
   font-weight: 600;
 }
+
+.create-task-button {
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.create-task-button:hover {
+  background: #1d4ed8;
+}

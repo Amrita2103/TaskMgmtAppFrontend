@@ -1,7 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { Board } from '../../models/board-model';
 import { Task } from '../../models/task-model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute,Router } from '@angular/router';
 import { BoardService } from '../../services/board.service';
 import { map, switchMap } from 'rxjs';
 
@@ -20,6 +20,7 @@ export class BoardComponent implements OnInit{
   constructor(
     private readonly route: ActivatedRoute,
     private readonly boardService: BoardService,
+    private readonly router: Router
   ){}
 
   ngOnInit(): void {
@@ -70,5 +71,10 @@ export class BoardComponent implements OnInit{
       task => task.boardColumnId === columnId
     )
   }
+  openCreateTask(projectId: number): void {
+  this.router.navigate([
+    '/projects', projectId, 'tasks', 'create'
+  ]);
+}
 }
 

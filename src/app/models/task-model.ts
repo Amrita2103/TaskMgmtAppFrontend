@@ -13,3 +13,29 @@ export interface Task{
     updatedAt: string|null;
     ownerUserId: number|null;
 }
+
+export interface CreateTaskRequest {
+    title: string;
+    description: string | null;
+    priority: TaskPriority;
+    dueDate: string | null;
+    boardColumnId: number;
+}
+
+export interface UpdateTaskRequest {
+    title: string;
+    description: string | null;
+    priority: TaskPriority;
+    dueDate: string | null;
+    boardColumnId: number;
+}
+
+export interface TrashedTask {
+    taskId: number;
+    title: string;
+    description: string | null;
+    priority: TaskPriority;
+    columnName: string;
+    dueDate: string | null;
+    deletedAt: string;
+}

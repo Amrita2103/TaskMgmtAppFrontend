@@ -1,7 +1,8 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import {  Router } from '@angular/router';
 import { Board } from '../../models/board-model';
 import { BoardService } from '../../services/board.service';
+
 
 @Component({
   selector: 'app-boards',
@@ -44,4 +45,6 @@ export class BoardsComponent implements OnInit {
   openBoard(projectId: number): void {
     this.router.navigate(['/projects', projectId, 'board']);
   }
+
+ 
 }

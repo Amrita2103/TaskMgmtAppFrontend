@@ -29,6 +29,8 @@ import { ProjectsComponent } from './Components/projects/projects.component';
 import { ProjectCreateComponent } from './Components/project-create/project-create.component';
 import { ProjectEditComponent } from './Components/project-edit/project-edit.component';
 import { ProjectTrashComponent } from './Components/project-trash/project-trash.component';
+import { ProjectAddMemberComponent } from './Components/project-add-member/project-add-member.component';
+import { TaskCreateComponent } from './Components/task-create/task-create.component';
 
 @NgModule({
   declarations: [
@@ -47,6 +49,8 @@ import { ProjectTrashComponent } from './Components/project-trash/project-trash.
     ProjectCreateComponent,
     ProjectEditComponent,
     ProjectTrashComponent,
+    ProjectAddMemberComponent,
+    TaskCreateComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
   providers: [

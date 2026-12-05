@@ -48,6 +48,12 @@
                   : 'Delete Project' }}
 
                  </button>
+                 <button
+                 type="button"
+                 class="add-member-button"
+                 (click)="openAddMember(project.projectId)">
+                 Add Member
+                 </button>
             }
             </div>
             <p>{{ project.description }}</p>

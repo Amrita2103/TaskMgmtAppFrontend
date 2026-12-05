@@ -16,6 +16,11 @@
     @if (currentBoard.description) {
       <p>{{ currentBoard.description }}</p>
     }
+    <button class="create-task-button"
+        type="button"
+        (click)="openCreateTask(currentBoard.projectId)">
+    + Create Task
+    </button>
   </div>
 
 

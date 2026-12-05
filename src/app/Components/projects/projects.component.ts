@@ -96,4 +96,7 @@ export class ProjectsComponent implements OnInit{
   openTrash(): void {
   this.router.navigate(['/projects', 'trash']);
   }
+  openAddMember(projectId: number): void {
+  this.router.navigate(['/projects', projectId, 'members', 'add']);
+  }
 }

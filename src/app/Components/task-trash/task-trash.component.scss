@@ -1,0 +1,70 @@
+.task-trash-page {
+  max-width: 1000px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0;
+  color: #111827;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.trash-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.task-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.trash-card h3 {
+  margin: 0 0 8px;
+  color: #111827;
+}
+
+.trash-card p {
+  margin: 6px 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.restore-button {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.restore-button:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.restore-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #b91c1c;
+  font-size: 0.85rem;
+}

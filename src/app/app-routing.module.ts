@@ -16,6 +16,8 @@ import { ProjectEditComponent } from './Components/project-edit/project-edit.com
 import { ProjectTrashComponent } from './Components/project-trash/project-trash.component';
 import { ProjectAddMemberComponent } from './Components/project-add-member/project-add-member.component';
 import { TaskCreateComponent } from './Components/task-create/task-create.component';
+import { TaskEditComponent } from './Components/task-edit/task-edit.component';
+import { TaskTrashComponent } from './Components/task-trash/task-trash.component';
 const routes: Routes = [
   { path: 'login', component: LoginComponent, canActivate: [guestGuard] },
   { path: 'signup', component: SignupComponent, canActivate: [guestGuard] },
@@ -34,6 +36,8 @@ const routes: Routes = [
       {path: 'projects/trash',component: ProjectTrashComponent},
       {path: 'projects/:projectId/members/add',component: ProjectAddMemberComponent},
       {path: 'projects/:projectId/tasks/create',component: TaskCreateComponent},
+      {path: 'projects/:projectId/tasks/:taskId/edit',component: TaskEditComponent},
+      {path: 'projects/:projectId/tasks/trash',component: TaskTrashComponent},
     ]
   },
   { path: '**', redirectTo: 'home' }

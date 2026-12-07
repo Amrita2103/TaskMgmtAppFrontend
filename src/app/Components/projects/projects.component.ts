@@ -14,6 +14,8 @@ export class ProjectsComponent implements OnInit{
   projects = signal<Project[]>([]);
   isLoading = signal(false);
   errorMessage = signal('');
+  readonly deletingProjectId = signal<number | null>(null);
+  readonly deleteError = signal('');
 
   constructor(
     private readonly projectService: ProjectService,
@@ -40,7 +42,61 @@ export class ProjectsComponent implements OnInit{
     })
   }
 
+  deleteProject(project: Project): void {
+
+  if (project.myRole !== 'Admin' || this.deletingProjectId() !== null) {
+    return;
+  }
+
+  const confirmed = window.confirm(
+    `Are you sure you want to move "${project.name}" to trash?`
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  this.deletingProjectId.set(project.projectId);
+  this.deleteError.set('');
+
+  this.projectService.deleteProject(project.projectId).subscribe({
+
+    next: () => {
+
+      // Removing the deleted project from the displayed list.
+      this.projects.update(projects =>
+        projects.filter(p => p.projectId !== project.projectId)
+      );
+
+      this.deletingProjectId.set(null);
+    },
+
+    error: (error: HttpErrorResponse) => {
+
+      this.deleteError.set(
+        error.error?.detail ??
+        error.error?.title ??
+        'Unable to delete project.'
+      );
+
+      this.deletingProjectId.set(null);
+    }
+  });
+}
+
   openBoard(projectId: number): void {
     this.router.navigate(['/projects', projectId, 'board']);
+  }
+  openCreateProject(): void {
+    this.router.navigate(['/projects/create']);
+  }
+  openEditProject(projectId: number): void {
+  this.router.navigate(['/projects', projectId, 'edit']);
+  }
+  openTrash(): void {
+  this.router.navigate(['/projects', 'trash']);
+  }
+  openAddMember(projectId: number): void {
+  this.router.navigate(['/projects', projectId, 'members', 'add']);
   }
 }

@@ -25,6 +25,14 @@ import { TemplateDetailsComponent } from './Components/template-details/template
 import { CommonModule } from '@angular/common';
 import { BoardComponent } from './Components/board/board.component';
 import { BoardsComponent } from './Components/boards/boards.component';
+import { ProjectsComponent } from './Components/projects/projects.component';
+import { ProjectCreateComponent } from './Components/project-create/project-create.component';
+import { ProjectEditComponent } from './Components/project-edit/project-edit.component';
+import { ProjectTrashComponent } from './Components/project-trash/project-trash.component';
+import { ProjectAddMemberComponent } from './Components/project-add-member/project-add-member.component';
+import { TaskCreateComponent } from './Components/task-create/task-create.component';
+import { TaskEditComponent } from './Components/task-edit/task-edit.component';
+import { TaskTrashComponent } from './Components/task-trash/task-trash.component';
 
 @NgModule({
   declarations: [
@@ -40,6 +48,13 @@ import { BoardsComponent } from './Components/boards/boards.component';
     TemplateDetailsComponent,
     BoardComponent,
     BoardsComponent,
+    ProjectCreateComponent,
+    ProjectEditComponent,
+    ProjectTrashComponent,
+    ProjectAddMemberComponent,
+    TaskCreateComponent,
+    TaskEditComponent,
+    TaskTrashComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
   providers: [

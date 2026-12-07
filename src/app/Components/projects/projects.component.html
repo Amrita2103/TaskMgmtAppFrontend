@@ -1,8 +1,21 @@
 <div class="projects-page">
-<h1>My Projects</h1>
+<div class="page-heading">
+
+    <h1>My Projects</h1>
+
+    <button type="button" (click)="openCreateProject()">
+        Create Project
+    </button>
+
+    <button type="button" (click)="openTrash()">
+        View Trash
+    </button>
+
+</div>
 
 @if (isLoading()) { <p>Loading Projects...</p> }
 @if (errorMessage()) { <p>{{ errorMessage() }}</p> }
+@if (deleteError()) { <p class="delete-error">{{ deleteError() }}</p>}
 
 
 @if (!isLoading() && !errorMessage()) {
@@ -17,6 +30,31 @@
                 <button type="button" (click)="openBoard(project.projectId)">
                     View Board
                 </button>
+                 @if (project.myRole === 'Admin') {
+                 <button
+                 type="button"
+                 class="edit-button"
+                 (click)="openEditProject(project.projectId)">
+                 Edit Project
+                 </button>
+                  <button
+                   type="button"
+                   class="delete-button"
+                   (click)="deleteProject(project)"
+                   [disabled]="deletingProjectId() !== null">
+
+                   {{ deletingProjectId() === project.projectId
+                  ? 'Deleting...'
+                  : 'Delete Project' }}
+
+                 </button>
+                 <button
+                 type="button"
+                 class="add-member-button"
+                 (click)="openAddMember(project.projectId)">
+                 Add Member
+                 </button>
+            }
             </div>
             <p>{{ project.description }}</p>
             <p>Status: {{project.status}}</p>

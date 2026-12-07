@@ -1,0 +1,67 @@
+<div class="project-add-member-page">
+
+    <div class="page-heading">
+        <h1>Add Project Member</h1>
+
+        <button type="button" (click)="backToProjects()">
+            Back to Projects
+        </button>
+    </div>
+
+    @if (isLoading()) {
+        <p>Loading project...</p>
+    }
+
+    @if (loadError()) {
+        <p class="error-message">{{ loadError() }}</p>
+    }
+
+    @if (!isLoading() && !loadError() && projectName()) {
+
+        <h3>Project: {{ projectName() }}</h3>
+
+        <form [formGroup]="memberForm" (ngSubmit)="addMember()">
+
+            <div class="form-group">
+
+                <label for="email">Member's Email</label>
+
+                <input
+                    id="email"
+                    type="email"
+                    formControlName="email"
+                    placeholder="Enter registered email address">
+
+                @if (memberForm.controls.email.touched) {
+
+                    @if (memberForm.controls.email.hasError('required')) {
+                        <p class="field-error">Email is required.</p>
+                    }
+
+                    @if (memberForm.controls.email.hasError('email')) {
+                        <p class="field-error">Enter a valid email address.</p>
+                    }
+                }
+
+            </div>
+
+            @if (errorMessage()) {
+                <p class="error-message">{{ errorMessage() }}</p>
+            }
+
+            @if (successMessage()) {
+                <p class="success-message">{{ successMessage() }}</p>
+            }
+
+            <button
+                type="submit"
+                class="submit-button"
+                [disabled]="isSubmitting()">
+
+                {{ isSubmitting() ? 'Adding...' : 'Add Member' }}
+
+            </button>
+
+        </form>
+    }
+</div>

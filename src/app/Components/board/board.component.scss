@@ -67,3 +67,71 @@
   font-size: 0.8rem;
   font-weight: 600;
 }
+
+.create-task-button {
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.create-task-button:hover {
+  background: #1d4ed8;
+}
+.edit-task-button {
+  margin-top: 10px;
+  padding: 6px 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.edit-task-button:hover {
+  background: #1d4ed8;
+}
+
+.delete-task-button {
+  margin-top: 10px;
+  margin-left: 8px;
+  padding: 6px 12px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.delete-task-button:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.delete-task-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.delete-error {
+  color: #b91c1c;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+
+.task-trash-button {
+  margin-top: 12px;
+  margin-left: 8px;
+  padding: 10px 16px;
+  background: #4b5563;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.task-trash-button:hover {
+  background: #374151;
+}

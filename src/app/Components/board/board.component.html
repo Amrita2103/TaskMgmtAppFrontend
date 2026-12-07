@@ -16,8 +16,20 @@
     @if (currentBoard.description) {
       <p>{{ currentBoard.description }}</p>
     }
+    <button class="create-task-button"
+        type="button"
+        (click)="openCreateTask(currentBoard.projectId)">
+    + Create Task
+    </button>
+    <button class="task-trash-button"
+        type="button"
+        (click)="openTaskTrash(currentBoard.projectId)">
+        View Task Trash
+    </button>
   </div>
-
+  @if (deleteError()) {
+  <p class="delete-error">{{ deleteError() }}</p>
+  }
 
   <div class="board-columns">
     @for (column of currentBoard.columns; track column.boardColumnId) {
@@ -49,6 +61,19 @@
             @if (task.dueDate) {
               <p>Due: {{ task.dueDate }}</p>
             }
+            <button class="edit-task-button"
+            type="button"
+           (click)="openEditTask(currentBoard.projectId, task.taskId)">
+           Edit Task
+           </button>
+           <button class="delete-task-button"
+           type="button"
+           [disabled]="deletingTaskId() !== null"
+           (click)="deleteTask(currentBoard.projectId, task)">
+          {{ deletingTaskId() === task.taskId
+          ? 'Deleting...'
+          : 'Delete Task' }}
+          </button>
           </article>
         } @empty {
           <p>No tasks in this column.</p>

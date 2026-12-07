@@ -1,0 +1,64 @@
+<div class="project-trash-page">
+
+    <div class="page-heading">
+        <h1>Project Trash</h1>
+
+        <button type="button" (click)="backToProjects()">
+            Back to Projects
+        </button>
+    </div>
+
+    @if (isLoading()) {
+        <p>Loading trashed projects...</p>
+    }
+
+    @if (errorMessage()) {
+        <p class="error-message">{{ errorMessage() }}</p>
+    }
+
+    @if (restoreError()) {
+        <p class="error-message">{{ restoreError() }}</p>
+    }
+
+    @if (!isLoading() && !errorMessage()) {
+
+        @if (trashedProjects().length === 0) {
+            <p>No deleted projects found.</p>
+        }
+
+        @for (project of trashedProjects(); track project.projectId) {
+
+            <div class="trash-card">
+
+                <h3>{{ project.name }}</h3>
+
+                <p>Status: {{ project.status }}</p>
+                <p>Role: {{ project.myRole }}</p>
+                <p>Deleted on: {{ project.deletedAt | date:'medium' }}</p>
+
+                @if (project.myRole === 'Admin') {
+
+                    <button
+                        type="button"
+                        class="restore-button"
+                        (click)="restoreProject(project)"
+                        [disabled]="restoringProjectId() !== null">
+
+                        {{ restoringProjectId() === project.projectId
+                            ? 'Restoring...'
+                            : 'Restore Project' }}
+
+                    </button>
+
+                } @else {
+
+                    <div class="deleted-banner">
+                        Deleted by Admin
+                    </div>
+
+                }
+
+            </div>
+        }
+    }
+</div>

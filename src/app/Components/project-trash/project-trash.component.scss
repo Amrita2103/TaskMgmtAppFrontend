@@ -1,0 +1,68 @@
+.project-trash-page {
+  padding: 24px;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  button {
+    padding: 8px 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: white;
+    cursor: pointer;
+  }
+}
+
+.trash-card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+
+  h3 {
+    margin-top: 0;
+  }
+
+  p {
+    margin: 8px 0;
+    color: #555;
+  }
+}
+
+.restore-button {
+  background: white;
+  color: #2e7d32;
+  border: 1px solid #2e7d32;
+  border-radius: 5px;
+  padding: 8px 14px;
+  margin-top: 12px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: #e8f5e9;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.deleted-banner {
+  background: #fff3cd;
+  color: #856404;
+  border-radius: 5px;
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.error-message {
+  color: #c62828;
+  font-size: 14px;
+}

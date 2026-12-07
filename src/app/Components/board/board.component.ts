@@ -1,9 +1,10 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { Board } from '../../models/board-model';
 import { Task } from '../../models/task-model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute,Router } from '@angular/router';
 import { BoardService } from '../../services/board.service';
 import { map, switchMap } from 'rxjs';
+import { TaskService } from '../../services/task.service';
 
 @Component({
   selector: 'app-board',
@@ -16,10 +17,14 @@ export class BoardComponent implements OnInit{
   tasks = signal<Task[]>([]);
   isLoading = signal(false);
   errorMessage = signal('');
+  deletingTaskId = signal<number | null>(null);
+  deleteError = signal('');
 
   constructor(
     private readonly route: ActivatedRoute,
     private readonly boardService: BoardService,
+    private readonly router: Router,
+    private readonly taskService: TaskService
   ){}
 
   ngOnInit(): void {
@@ -58,6 +63,43 @@ export class BoardComponent implements OnInit{
     });
   }
 
+  deleteTask(projectId: number, task: Task): void {
+
+  if (this.deletingTaskId() !== null) {
+    return;
+  }
+
+  if (!window.confirm(`Delete "${task.title}"?`)) {
+    return;
+  }
+
+  this.deletingTaskId.set(task.taskId);
+  this.deleteError.set('');
+
+  this.taskService.deleteTask(projectId, task.taskId).subscribe({
+
+    next: () => {
+
+      this.tasks.update(tasks =>
+        tasks.filter(t => t.taskId !== task.taskId)
+      );
+
+      this.deletingTaskId.set(null);
+    },
+
+    error: (error) => {
+
+      this.deleteError.set(
+        error.error?.detail ??
+        error.error?.title ??
+        'Unable to delete task.'
+      );
+
+      this.deletingTaskId.set(null);
+    }
+  });
+}
+
   private getErrorMessage(error: any): string {
     return error?.error?.detail
       ?? error?.error?.title
@@ -70,5 +112,22 @@ export class BoardComponent implements OnInit{
       task => task.boardColumnId === columnId
     )
   }
+  openCreateTask(projectId: number): void {
+  this.router.navigate([
+    '/projects', projectId, 'tasks', 'create'
+  ]);
+}
+  openEditTask(projectId: number, taskId: number): void {
+  this.router.navigate([
+    '/projects', projectId, 'tasks', taskId, 'edit'
+  ]);
+} 
+
+  openTaskTrash(projectId: number): void {
+  this.router.navigate([
+    '/projects', projectId, 'tasks', 'trash'
+  ]);
+}
+
 }
 

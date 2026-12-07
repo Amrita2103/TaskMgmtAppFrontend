@@ -1,0 +1,62 @@
+<div class="task-trash-page">
+
+  <div class="page-heading">
+    <h1>Task Trash</h1>
+
+    <button type="button" (click)="backToBoard()">
+      Back to Board
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <p>Loading deleted tasks...</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error-message">{{ errorMessage() }}</p>
+  }
+
+  @if (restoreError()) {
+    <p class="error-message">{{ restoreError() }}</p>
+  }
+
+  @if (!isLoading() && !errorMessage()) {
+
+    @for (task of trashedTasks(); track task.taskId) {
+
+      <div class="trash-card">
+
+        <div class="task-info">
+          <h3>{{ task.title }}</h3>
+
+          <p>{{ task.description || 'No description available.' }}</p>
+
+          <p>Priority: {{ task.priority }}</p>
+
+          <p>Column: {{ task.columnName }}</p>
+
+          @if (task.dueDate) {
+            <p>Due: {{ task.dueDate }}</p>
+          }
+
+          <p>Deleted at: {{ task.deletedAt | date:'medium' }}</p>
+        </div>
+
+        <button class="restore-button"
+                type="button"
+                [disabled]="restoringTaskId() !== null"
+                (click)="restoreTask(task)">
+
+          {{ restoringTaskId() === task.taskId
+              ? 'Restoring...'
+              : 'Restore Task' }}
+
+        </button>
+
+      </div>
+
+    } @empty {
+      <p>You have no deleted tasks in this project.</p>
+    }
+  }
+</div>

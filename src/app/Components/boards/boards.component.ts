@@ -1,8 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
-import {  Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Board } from '../../models/board-model';
 import { BoardService } from '../../services/board.service';
-
 
 @Component({
   selector: 'app-boards',
@@ -11,13 +10,14 @@ import { BoardService } from '../../services/board.service';
   templateUrl: './boards.component.html',
 })
 export class BoardsComponent implements OnInit {
+
   boards = signal<Board[]>([]);
   isLoading = signal(false);
   errorMessage = signal('');
 
   constructor(
     private readonly boardService: BoardService,
-    private readonly router: Router,
+    private readonly router: Router
   ) {}
 
   ngOnInit(): void {
@@ -35,7 +35,9 @@ export class BoardsComponent implements OnInit {
       },
       error: (error) => {
         this.errorMessage.set(
-          error?.error?.detail ?? error?.error?.title ?? 'Unable to load boards.'
+          error?.error?.detail ??
+          error?.error?.title ??
+          'Unable to load boards.'
         );
         this.isLoading.set(false);
       },
@@ -45,6 +47,4 @@ export class BoardsComponent implements OnInit {
   openBoard(projectId: number): void {
     this.router.navigate(['/projects', projectId, 'board']);
   }
-
- 
 }

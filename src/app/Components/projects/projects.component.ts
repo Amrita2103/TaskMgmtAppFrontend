@@ -35,8 +35,8 @@ export class ProjectsComponent implements OnInit{
         this.projects.set(projects);
         this.isLoading.set(false);
       },
-      error: (error) => {
-        this.errorMessage = error.error?.detail ?? 'Unable to load projects';
+      error: (error: HttpErrorResponse) => {
+        this.errorMessage.set(error.error?.detail ?? 'Unable to load projects');
         this.isLoading.set(false);
       }
     })

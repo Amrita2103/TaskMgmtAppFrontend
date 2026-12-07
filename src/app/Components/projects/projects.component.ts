@@ -99,4 +99,7 @@ export class ProjectsComponent implements OnInit{
   openAddMember(projectId: number): void {
   this.router.navigate(['/projects', projectId, 'members', 'add']);
   }
+  openAllTasks(projectId: number): void {
+  this.router.navigate(['/projects', projectId, 'tasks', 'all']);
+  }
 }

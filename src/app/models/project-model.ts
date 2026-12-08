@@ -30,6 +30,7 @@ export interface TrashedProject {
   deletedAt: string;
   myRole: ProjectRole;
 }
+
 // Request for changing a project's Kanban template
 export interface UpdateProjectTemplateRequest {
     templateId: number;

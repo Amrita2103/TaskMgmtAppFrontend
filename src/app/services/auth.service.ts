@@ -1,10 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, Injectable, signal } from '@angular/core';
 import { Observable, finalize, firstValueFrom, shareReplay, tap } from 'rxjs';
-import { LoginRequest } from '../models/login-request';
-import { SignupRequest } from '../models/signup-request';
-import { loginResponse } from '../models/login-response';
-import { AuthResponse,UserProfile } from '../models/auth-models';
+import { SignUpRequest } from '../models/auth-models';
+import { AuthResponse,LoginRequest,UserProfile } from '../models/auth-models';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -20,7 +18,7 @@ export class AuthService {
   // Shared by all callers so concurrent 401s trigger ONE refresh.
   // Required because the backend rotates refresh tokens: a second parallel
   // refresh would present an already-used token and fail.
-  private refreshInFlight$: Observable<loginResponse> | null = null;
+  private refreshInFlight$: Observable<AuthResponse> | null = null;
 
   readonly user = signal<AuthResponse | null>(null);
   readonly isLoggedIn = computed(() => this.user() !== null);
@@ -34,7 +32,7 @@ export class AuthService {
   }
 
   // Creates the account; the backend logs the new user in (201 + refresh cookie).
-  signup(request: SignupRequest): Observable<AuthResponse> {
+  signup(request: SignUpRequest): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(`${this.apiUrl}/signup`, request)
       .pipe(tap((response) => this.storeSession(response)));

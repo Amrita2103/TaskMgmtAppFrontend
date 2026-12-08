@@ -5,6 +5,11 @@ export interface SignUpRequest {
   password: string;
 }
 
+export interface LoginRequest{
+    email: string;
+    password: string;
+}
+
 // Body returned by sign-up
 export interface AuthResponse {
   userId: number;

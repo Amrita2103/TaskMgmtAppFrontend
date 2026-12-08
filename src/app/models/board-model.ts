@@ -8,6 +8,7 @@ export interface BoardColumn {
 export interface Board {
     boardId: number;
     projectId: number;
+    projectName: string;
     templateId: number;
     name: string;
     description: string | null;

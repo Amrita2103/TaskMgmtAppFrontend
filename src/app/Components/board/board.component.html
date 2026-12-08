@@ -18,12 +18,12 @@
     }
     <button class="create-task-button"
         type="button"
-        (click)="openCreateTask(currentBoard.projectId)">
+        (click)="openCreateTask(projectId())">
     + Create Task
     </button>
     <button class="task-trash-button"
         type="button"
-        (click)="openTaskTrash(currentBoard.projectId)">
+        (click)="openTaskTrash(projectId())">
         View Task Trash
     </button>
   </div>
@@ -63,13 +63,13 @@
             }
             <button class="edit-task-button"
             type="button"
-           (click)="openEditTask(currentBoard.projectId, task.taskId)">
+           (click)="openEditTask(projectId(), task.taskId)">
            Edit Task
            </button>
            <button class="delete-task-button"
            type="button"
            [disabled]="deletingTaskId() !== null"
-           (click)="deleteTask(currentBoard.projectId, task)">
+           (click)="deleteTask(projectId(), task)">
           {{ deletingTaskId() === task.taskId
           ? 'Deleting...'
           : 'Delete Task' }}

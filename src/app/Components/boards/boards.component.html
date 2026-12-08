@@ -19,12 +19,14 @@
     @for (board of boards(); track board.boardId) {
       <div class="board-card">
         <div>
-          <h3>{{ board.name }}</h3>
+          <h3>{{ board.projectName }}</h3>
+          <p>{{ board.name }}</p>
           <p>{{ board.description || 'No description available.' }}</p>
           <p>{{ board.columns.length }} columns</p>
         </div>
 
-        <button type="button" (click)="openBoard(board.projectId)">
+        <button type="button"
+                (click)="openBoard(board.projectId)">
           View Board
         </button>
       </div>

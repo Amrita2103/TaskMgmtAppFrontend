@@ -19,6 +19,7 @@ export class BoardComponent implements OnInit{
   errorMessage = signal('');
   deletingTaskId = signal<number | null>(null);
   deleteError = signal('');
+  projectId = signal<number>(0);
 
   constructor(
     private readonly route: ActivatedRoute,
@@ -27,15 +28,19 @@ export class BoardComponent implements OnInit{
     private readonly taskService: TaskService
   ){}
 
-  ngOnInit(): void {
-    const projectId = Number(this.route.snapshot.paramMap.get('projectId'));
+ ngOnInit(): void {
+  const projectId = Number(
+    this.route.snapshot.paramMap.get('projectId')
+  );
 
-    if(!Number.isInteger(projectId) || projectId <= 0){
-      this.errorMessage.set('Invalid Project Id!');
-      return;
-    }
-    this.loadBoard(projectId);
+  if (!Number.isInteger(projectId) || projectId <= 0) {
+    this.errorMessage.set('Invalid Project Id!');
+    return;
   }
+
+  this.projectId.set(projectId);
+  this.loadBoard(projectId);
+}
 
   loadBoard(projectId: number): void{
     this.isLoading.set(true);

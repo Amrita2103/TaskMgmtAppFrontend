@@ -12,6 +12,7 @@ export interface Task{
     createdAt: string;
     updatedAt: string|null;
     ownerUserId: number|null;
+    ownerName: string | null;
 }
 
 export interface CreateTaskRequest {

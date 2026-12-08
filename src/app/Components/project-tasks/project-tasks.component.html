@@ -1,0 +1,69 @@
+<div class="project-tasks-page">
+
+  <div class="page-heading">
+    <h1>All Project Tasks</h1>
+
+    <button type="button" (click)="backToProjects()">
+      Back to Projects
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <p>Loading project tasks...</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error-message">{{ errorMessage() }}</p>
+  }
+
+  @if (!isLoading() && !errorMessage()) {
+
+    <h2>{{ projectName() }}</h2>
+
+    <p class="task-count">
+      Total Tasks: {{ tasks().length }}
+    </p>
+
+    @if (tasks().length === 0) {
+      <p>No tasks available in this project.</p>
+    } @else {
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Description</th>
+              <th>Owner</th>
+              <th>Column</th>
+              <th>Priority</th>
+              <th>Due Date</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (task of tasks(); track task.taskId) {
+              <tr>
+                <td>{{ task.title }}</td>
+                <td>{{ task.description || '—' }}</td>
+                <td>{{ task.ownerName || 'Unknown' }}</td>
+                <td>{{ task.columnName }}</td>
+
+                <td>
+                  <span class="priority"
+                        [class.high]="task.priority === 'High'"
+                        [class.medium]="task.priority === 'Medium'"
+                        [class.low]="task.priority === 'Low'">
+                    {{ task.priority }}
+                  </span>
+                </td>
+
+                <td>{{ task.dueDate || '—' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+</div>

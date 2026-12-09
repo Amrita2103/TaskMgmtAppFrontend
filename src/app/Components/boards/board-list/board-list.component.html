@@ -1,35 +1,36 @@
 <div class="boards-page">
-  <div class="page-heading">
-    <h1>My Boards</h1>
-  </div>
+  <header class="page-heading"><div><h1>My Boards</h1><p>Open your personal Kanban boards to manage tasks across workflow stages.</p></div></header>
 
   @if (isLoading()) {
-    <p>Loading boards...</p>
+    <p role="status">Loading boards...</p>
   }
 
   @if (errorMessage()) {
-    <p class="error-message">{{ errorMessage() }}</p>
+    <p class="error-message" role="alert">{{ errorMessage() }}</p>
   }
 
   @if (!isLoading() && !errorMessage()) {
     @if (boards().length === 0) {
-      <p>You don't have any boards yet.</p>
+      <section class="empty-state"><h2>No boards available yet</h2><p>Boards appear here once you start a project or apply a workflow template.</p><a routerLink="/projects">Go to Projects →</a></section>
     }
 
+    <section class="boards-grid" aria-label="My boards">
     @for (board of boards(); track board.boardId) {
       <div class="board-card">
+        <span class="board-card-icon" aria-hidden="true">▦</span>
         <div>
           <h3>{{ board.projectName }}</h3>
-          <p>{{ board.name }}</p>
-          <p>{{ board.description || 'No description available.' }}</p>
+          <p class="board-name">{{ board.name }}</p>
           <p>{{ board.columns.length }} columns</p>
         </div>
 
         <button type="button"
+                class="primary-button"
                 (click)="openBoard(board.projectId)">
-          View Board
+          View board →
         </button>
       </div>
     }
+    </section>
   }
 </div>

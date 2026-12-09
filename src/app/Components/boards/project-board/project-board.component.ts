@@ -19,6 +19,8 @@ export class ProjectBoardComponent implements OnInit{
   errorMessage = signal('');
   deletingTaskId = signal<number | null>(null);
   deleteError = signal('');
+  movingTaskId = signal<number | null>(null);
+  moveError = signal('');
   projectId = signal<number>(0);
 
   constructor(
@@ -116,6 +118,48 @@ export class ProjectBoardComponent implements OnInit{
     return this.tasks().filter(
       task => task.boardColumnId === columnId
     )
+  }
+
+  moveTask(task: Task, targetColumnId: number): void {
+    if (task.boardColumnId === targetColumnId || this.movingTaskId() !== null) return;
+
+    this.movingTaskId.set(task.taskId);
+    this.moveError.set('');
+    this.taskService.updateTask(this.projectId(), task.taskId, {
+      title: task.title,
+      description: task.description,
+      priority: task.priority,
+      dueDate: task.dueDate,
+      boardColumnId: targetColumnId,
+    }).subscribe({
+      next: (updatedTask) => {
+        this.tasks.update(tasks => tasks.map(current =>
+          current.taskId === task.taskId ? updatedTask : current
+        ));
+        this.movingTaskId.set(null);
+      },
+      error: (error) => {
+        this.moveError.set(this.getErrorMessage(error));
+        this.movingTaskId.set(null);
+      },
+    });
+  }
+
+  onTaskDragStart(event: DragEvent, task: Task): void {
+    event.dataTransfer?.setData('text/plain', String(task.taskId));
+    if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
+  }
+
+  onColumnDragOver(event: DragEvent): void {
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+  }
+
+  onColumnDrop(event: DragEvent, columnId: number): void {
+    event.preventDefault();
+    const taskId = Number(event.dataTransfer?.getData('text/plain'));
+    const task = this.tasks().find(item => item.taskId === taskId);
+    if (task) this.moveTask(task, columnId);
   }
   openCreateTask(projectId: number): void {
   this.router.navigate([

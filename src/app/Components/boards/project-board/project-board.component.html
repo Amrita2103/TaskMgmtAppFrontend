@@ -4,39 +4,28 @@
 
 
 @if (errorMessage()) {
-  <p>{{ errorMessage() }}</p>
+  <p role="alert">{{ errorMessage() }}</p>
 }
 
 
 @if (!isLoading() && board(); as currentBoard) {
-  <div class="board-header">
-    <h1>{{ currentBoard.name }}</h1>
-
-
-    @if (currentBoard.description) {
-      <p>{{ currentBoard.description }}</p>
-    }
-    <button class="create-task-button"
-        type="button"
-        (click)="openCreateTask(projectId())">
-    + Create Task
-    </button>
-    <button class="task-trash-button"
-        type="button"
-        (click)="openTaskTrash(projectId())">
-        View Task Trash
-    </button>
-  </div>
+  <header class="board-header">
+    <nav aria-label="Board breadcrumb"><a routerLink="/boards">Boards</a><span aria-hidden="true">/</span><span>{{ currentBoard.projectName }}</span></nav>
+    <div class="board-title-row"><div><h1>{{ currentBoard.name }}</h1>@if (currentBoard.description) { <p>{{ currentBoard.description }}</p> }<span class="board-task-total">{{ tasks().length }} tasks</span></div>
+      <div class="board-actions"><button class="task-trash-button" type="button" (click)="openTaskTrash(projectId())">Task trash</button><button class="create-task-button" type="button" (click)="openCreateTask(projectId())">+ Add task</button></div>
+    </div>
+  </header>
   @if (deleteError()) {
   <p class="delete-error">{{ deleteError() }}</p>
   }
+  @if (moveError()) { <p class="delete-error" role="alert">{{ moveError() }}</p> }
 
-  <div class="board-columns">
+  <div class="board-columns" aria-label="Kanban columns">
     @for (column of currentBoard.columns; track column.boardColumnId) {
-      <section class="board-column">
+      <section class="board-column" [attr.aria-label]="column.name" (dragover)="onColumnDragOver($event)" (drop)="onColumnDrop($event, column.boardColumnId)">
         <div class="column-header">
           <h3>{{ column.name }}</h3>
-          <span>{{ getTasksForColumn(column.boardColumnId).length }}</span>
+          <span aria-label="Task count">{{ getTasksForColumn(column.boardColumnId).length }}</span>
         </div>
 
 
@@ -46,7 +35,7 @@
 
 
         @for (task of getTasksForColumn(column.boardColumnId); track task.taskId) {
-          <article class="task-card">
+          <article class="task-card" [class.task-moving]="movingTaskId() === task.taskId" [attr.data-task-id]="task.taskId" draggable="true" (dragstart)="onTaskDragStart($event, task)">
             <h4>{{ task.title }}</h4>
 
 
@@ -55,16 +44,16 @@
             }
 
 
-            <span class="task-priority">{{ task.priority }}</span>
+            <span class="task-priority" [class.priority-high]="task.priority === 'High'" [class.priority-medium]="task.priority === 'Medium'" [class.priority-low]="task.priority === 'Low'">{{ task.priority }} priority</span>
 
 
             @if (task.dueDate) {
-              <p>Due: {{ task.dueDate }}</p>
+              <p>Due {{ task.dueDate | date:'mediumDate' }}</p>
             }
             <button class="edit-task-button"
             type="button"
            (click)="openEditTask(projectId(), task.taskId)">
-           Edit Task
+           Edit
            </button>
            <button class="delete-task-button"
            type="button"
@@ -72,7 +61,7 @@
            (click)="deleteTask(projectId(), task)">
           {{ deletingTaskId() === task.taskId
           ? 'Deleting...'
-          : 'Delete Task' }}
+          : 'Delete' }}
           </button>
           </article>
         } @empty {

@@ -1,10 +1,38 @@
-<div class="home">
-  <h2>Welcome, {{ user()?.name }}</h2>
-  <p>{{ user()?.email }}</p>
+<div class="dashboard-page">
+  <header class="dashboard-heading">
+    <div><h1>Good {{ greeting }}, {{ user()?.name }}</h1><p>Your workspace at a glance.</p></div>
+    <a class="primary-button" routerLink="/projects">View projects</a>
+  </header>
 
-  <button type="button" (click)="callMe()">Call /api/auth/me</button>
-  <button type="button" (click)="logout()">Logout</button>
-  <button type="button" (click)="logoutAll()">Log out of all devices</button>
+  @if (isLoading()) { <p role="status">Loading your workspace...</p> }
+  @if (errorMessage()) { <p class="error-message" role="alert">{{ errorMessage() }}</p> }
 
-  @if (meResult()) { <pre>{{ meResult() }}</pre> }
+  @if (!isLoading() && !errorMessage()) {
+    <section class="dashboard-metrics" aria-label="Workspace summary">
+      <article class="metric-card"><span>Assigned to me</span><strong>{{ tasks().length }}</strong><small>Across {{ projects().length }} projects</small></article>
+      <article class="metric-card"><span>Due this week</span><strong>{{ dueThisWeekCount }}</strong><small>Tasks with upcoming due dates</small></article>
+      <article class="metric-card"><span>Active projects</span><strong>{{ projects().length }}</strong><small>Projects in your workspace</small></article>
+    </section>
+
+    <section class="dashboard-section">
+      <div class="section-heading"><h2>My tasks</h2><a routerLink="/boards">View boards</a></div>
+      @if (tasks().length === 0) { <div class="empty-state"><h2>No tasks yet</h2><p>Tasks assigned to you will appear here.</p></div> }
+      @else {
+        <div class="dashboard-task-list">
+          @for (task of tasks().slice(0, 8); track task.taskId) {
+            <article class="dashboard-task"><div><h3>{{ task.title }}</h3><p>{{ task.columnName }} · {{ task.priority }}</p></div>@if (task.dueDate) { <time>{{ task.dueDate | date:'mediumDate' }}</time> }</article>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="dashboard-section">
+      <div class="section-heading"><h2>Active projects</h2><a routerLink="/projects">All projects</a></div>
+      <div class="dashboard-projects">
+        @for (project of projects().slice(0, 4); track project.projectId) {
+          <button class="dashboard-project" type="button" (click)="openProject(project.projectId)"><strong>{{ project.name }}</strong><span>{{ project.status }} · {{ project.myRole }}</span></button>
+        }
+      </div>
+    </section>
+  }
 </div>

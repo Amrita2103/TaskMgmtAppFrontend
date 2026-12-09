@@ -1,90 +1,144 @@
 .board-header {
   margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.board-header nav { display:flex; gap:8px; margin-bottom:12px; color:var(--text-muted); font-size:12px; }
+.board-header nav a { color:var(--text-secondary); }
+.board-title-row { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.board-actions { display:flex; align-items:center; gap:8px; }
+.board-task-total { color:var(--text-muted); font-size:12px; }
+.task-priority { display:inline-flex; padding:3px 8px; border-radius:999px; background:var(--surface-subtle); }
+.priority-high { color:#b91c1c; background:#fee2e2; }
+.priority-medium { color:#92400e; background:#fef3c7; }
+.priority-low { color:#166534; background:#dcfce7; }
+.task-moving { opacity:.55; }
+
+.board-header nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.board-header nav a {
+  color: var(--text-secondary);
 }
 
 .board-header h1 {
   margin: 0 0 8px;
-  color: #111827;
-  font-size: 1.6rem;
+  color: var(--text-primary);
+  font-size: 24px;
   font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .board-header p,
 .board-column > p,
 .task-card p {
-  color: #6b7280;
+  color: var(--text-secondary);
 }
 
 .board-columns {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 16px;
 }
 
 .board-column {
+  flex: 0 0 288px;
   min-width: 0;
-  padding: 14px;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
+  min-height: 210px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
 }
 
 .column-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border);
 }
 
 .column-header h3 {
   margin: 0;
-  color: #111827;
-  font-size: 1rem;
+  color: var(--text-primary);
+  font-size: 14px;
   font-weight: 600;
 }
 
+.column-header span {
+  min-width: 24px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  background: var(--surface-subtle);
+  font-size: 12px;
+  text-align: center;
+}
+
+.board-column > p {
+  font-size: 13px;
+}
+
 .task-card {
-  margin-top: 12px;
+  margin-top: 8px;
   padding: 12px;
   border: 1px solid #e5e7eb;
-  border-radius: 5px;
+  border-color: var(--border);
+  border-radius: 8px;
+  background: var(--surface-elevated);
+  transition: 120ms ease-out;
+}
+
+.task-card:hover {
+  border-color: var(--brand-primary);
 }
 
 .task-card h4 {
   margin: 0 0 8px;
-  color: #1f2937;
-  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-size: 14px;
 }
 
 .task-card p {
   margin: 6px 0;
-  font-size: 0.85rem;
+  font-size: 13px;
 }
 
 .task-priority {
-  color: #4b5563;
-  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-size: 12px;
   font-weight: 600;
 }
 
 .create-task-button {
   margin-top: 12px;
   padding: 10px 16px;
-  background: #2563eb;
+  background: var(--brand-primary);
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
 }
 
 .create-task-button:hover {
-  background: #1d4ed8;
+  background: #544bcb;
 }
 .edit-task-button {
   margin-top: 10px;
   padding: 6px 12px;
-  background: #2563eb;
+  background: var(--brand-primary);
   color: white;
   border: none;
   border-radius: 5px;
@@ -92,7 +146,7 @@
 }
 
 .edit-task-button:hover {
-  background: #1d4ed8;
+  background: #544bcb;
 }
 
 .delete-task-button {
@@ -116,7 +170,7 @@
 }
 
 .delete-error {
-  color: #b91c1c;
+  color: var(--error);
   font-size: 0.85rem;
   margin-bottom: 16px;
 }
@@ -125,13 +179,15 @@
   margin-top: 12px;
   margin-left: 8px;
   padding: 10px 16px;
-  background: #4b5563;
-  color: white;
+  background: var(--surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
   border: none;
   border-radius: 5px;
   cursor: pointer;
 }
 
 .task-trash-button:hover {
-  background: #374151;
+  background: var(--text-primary);
 }

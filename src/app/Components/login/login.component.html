@@ -1,13 +1,16 @@
 <div class="login-container">
 
-    <h2>Login</h2>
+    <div class="auth-brand"><span class="brand-mark">TF</span><span>TaskFlow</span></div>
+    <span class="auth-kicker">Workspace authentication</span>
+    <h2>Log in to TaskFlow</h2>
+    <p class="auth-intro">Enter your workspace credentials to access your projects and boards.</p>
 
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
 
         <!-- Email -->
         <div class="form-group">
 
-            <label for="email">Email</label>
+            <label for="email">Email address</label>
 
             <input id="email" type="email" formControlName="email" placeholder="Enter your email"
                 autocomplete="username" />
@@ -46,13 +49,13 @@
         </div>
 
         <button type="submit" [disabled]="isSubmitting">
-            {{isSubmitting ? 'Logging in...' : 'Login'}}
+            {{isSubmitting ? 'Logging in...' : 'Log in'}}
         </button>
         @if (errorMessage) { <p class="error">{{ errorMessage }}</p> }
         @if (successMessage) { <p class="success">{{ successMessage }}</p> }
 
     </form>
 
-    <p>New here? <a routerLink="/signup">Create an account</a></p>
+    <p class="auth-switch">Don't have an account? <a routerLink="/signup">Sign up</a></p>
 
 </div>

@@ -2,6 +2,7 @@
     display: flex;
     align-items: flex-start;
     min-height: 100vh;
+    background: var(--background);
 }
 
 .app-layout > .main-content {
@@ -11,5 +12,14 @@
 
 .app-layout main.main-content {
     box-sizing: border-box;
+    width: 100%;
+    min-height: calc(100vh - 56px);
     padding: 24px;
+    background: var(--background);
+}
+
+@media (max-width: 720px) {
+    .app-layout main.main-content {
+        padding: 16px;
+    }
 }

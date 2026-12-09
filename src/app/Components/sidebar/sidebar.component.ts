@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-sidebar',
@@ -6,4 +6,10 @@ import { Component } from '@angular/core';
   styleUrl: './sidebar.component.scss',
   templateUrl: './sidebar.component.html',
 })
-export class SidebarComponent {}
+export class SidebarComponent {
+  readonly isCollapsed = signal(false);
+
+  toggleSidebar(): void {
+    this.isCollapsed.update(collapsed => !collapsed);
+  }
+}

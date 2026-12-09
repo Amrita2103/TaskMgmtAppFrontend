@@ -1,6 +1,15 @@
 <header class="header">
-    <h2>Dashboard</h2>
-    <button (click)="logout()">
-        Logout
-    </button>
+    <div class="header-context">
+        <span class="header-eyebrow">Workspace</span>
+        <h2>TaskFlow</h2>
+    </div>
+    <div class="header-actions">
+        <button class="icon-button" type="button" aria-label="Toggle light and dark theme" (click)="toggleTheme()">
+            <span aria-hidden="true">{{ isDarkMode() ? '☀' : '☾' }}</span>
+        </button>
+        <button class="header-logout" type="button" (click)="logout()">
+            Sign out
+        </button>
+        <span class="user-avatar" [attr.aria-label]="user()?.name">{{ userInitials }}</span>
+    </div>
 </header>

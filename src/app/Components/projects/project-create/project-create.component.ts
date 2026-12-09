@@ -3,15 +3,15 @@ import { NonNullableFormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 
-import { ProjectService } from '../../services/project.service';
-import { KanbanTemplateService } from '../../services/kanban-template.service';
+import { ProjectService } from '../../../services/project.service';
+import { KanbanTemplateService } from '../../../services/kanban-template.service';
 
 import {
   ProjectRequest,
   ProjectStatus
-} from '../../models/project-model';
+} from '../../../models/project-model';
 
-import { KanbanTemplate } from '../../models/kanban-templates-model';
+import { KanbanTemplate } from '../../../models/kanban-templates-model';
 
 @Component({
   selector: 'app-project-create',

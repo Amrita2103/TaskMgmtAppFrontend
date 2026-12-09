@@ -1,17 +1,17 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { TaskService } from '../../services/task.service';
-import { ProjectService } from '../../services/project.service';
-import { Task } from '../../models/task-model';
+import { TaskService } from '../../../services/task.service';
+import { ProjectService } from '../../../services/project.service';
+import { Task } from '../../../models/task-model';
 
 @Component({
-  selector: 'app-project-tasks',
+  selector: 'app-project-task-list',
   standalone: false,
-  templateUrl: './project-tasks.component.html',
-  styleUrl: './project-tasks.component.scss'
+  templateUrl: './project-task-list.component.html',
+  styleUrl: './project-task-list.component.scss'
 })
-export class ProjectTasksComponent implements OnInit {
+export class ProjectTaskListComponent implements OnInit {
 
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);

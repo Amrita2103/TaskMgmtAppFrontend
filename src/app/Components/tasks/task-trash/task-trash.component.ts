@@ -1,8 +1,8 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { TaskService } from '../../services/task.service';
-import { TrashedTask } from '../../models/task-model';
+import { TaskService } from '../../../services/task.service';
+import { TrashedTask } from '../../../models/task-model';
 
 @Component({
   selector: 'app-task-trash',

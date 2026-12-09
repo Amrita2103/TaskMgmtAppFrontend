@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { KanbanTemplateService } from '../../services/kanban-template.service';
-import { KanbanTemplate } from '../../models/kanban-templates-model';
+import { KanbanTemplateService } from '../../../services/kanban-template.service';
+import { KanbanTemplate } from '../../../models/kanban-templates-model';
 
 @Component({
   selector: 'app-template-details',

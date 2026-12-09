@@ -1,15 +1,15 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Board } from '../../models/board-model';
-import { BoardService } from '../../services/board.service';
+import { Board } from '../../../models/board-model';
+import { BoardService } from '../../../services/board.service';
 
 @Component({
-  selector: 'app-boards',
+  selector: 'app-board-list',
   standalone: false,
-  styleUrl: './boards.component.scss',
-  templateUrl: './boards.component.html',
+  styleUrl: './board-list.component.scss',
+  templateUrl: './board-list.component.html',
 })
-export class BoardsComponent implements OnInit {
+export class BoardListComponent implements OnInit {
 
   boards = signal<Board[]>([]);
   isLoading = signal(false);

@@ -1,18 +1,18 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { Board } from '../../models/board-model';
-import { Task } from '../../models/task-model';
+import { Board } from '../../../models/board-model';
+import { Task } from '../../../models/task-model';
 import { ActivatedRoute,Router } from '@angular/router';
-import { BoardService } from '../../services/board.service';
+import { BoardService } from '../../../services/board.service';
 import { map, switchMap } from 'rxjs';
-import { TaskService } from '../../services/task.service';
+import { TaskService } from '../../../services/task.service';
 
 @Component({
-  selector: 'app-board',
+  selector: 'app-project-board',
   standalone: false,
-  styleUrl: './board.component.scss',
-  templateUrl: './board.component.html',
+  styleUrl: './project-board.component.scss',
+  templateUrl: './project-board.component.html',
 })
-export class BoardComponent implements OnInit{
+export class ProjectBoardComponent implements OnInit{
   board = signal<Board | null>(null);
   tasks = signal<Task[]>([]);
   isLoading = signal(false);

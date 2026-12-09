@@ -19,21 +19,21 @@ import { csrfInterceptor } from './interceptors/csrf.interceptor';
 import { MainLayoutComponent } from './Components/main-layout/main-layout.component';
 import { SidebarComponent } from './Components/sidebar/sidebar.component';
 import { HeaderComponent } from './Components/header/header.component';
-import { TemplatesComponent } from './Components/templates/templates.component';
-import { TemplateCreateComponent } from './Components/template-create/template-create.component';
-import { TemplateDetailsComponent } from './Components/template-details/template-details.component';
+import { TemplateListComponent } from './Components/templates/template-list/template-list.component';
+import { TemplateCreateComponent } from './Components/templates/template-create/template-create.component';
+import { TemplateDetailsComponent } from './Components/templates/template-details/template-details.component';
 import { CommonModule } from '@angular/common';
-import { BoardComponent } from './Components/board/board.component';
-import { BoardsComponent } from './Components/boards/boards.component';
-import { ProjectsComponent } from './Components/projects/projects.component';
-import { ProjectCreateComponent } from './Components/project-create/project-create.component';
-import { ProjectEditComponent } from './Components/project-edit/project-edit.component';
-import { ProjectTrashComponent } from './Components/project-trash/project-trash.component';
-import { ProjectAddMemberComponent } from './Components/project-add-member/project-add-member.component';
-import { TaskCreateComponent } from './Components/task-create/task-create.component';
-import { TaskEditComponent } from './Components/task-edit/task-edit.component';
-import { TaskTrashComponent } from './Components/task-trash/task-trash.component';
-import { ProjectTasksComponent } from './Components/project-tasks/project-tasks.component';
+import { ProjectBoardComponent } from './Components/boards/project-board/project-board.component';
+import { BoardListComponent } from './Components/boards/board-list/board-list.component';
+import { ProjectListComponent } from './Components/projects/project-list/project-list.component';
+import { ProjectCreateComponent } from './Components/projects/project-create/project-create.component';
+import { ProjectEditComponent } from './Components/projects/project-edit/project-edit.component';
+import { ProjectTrashComponent } from './Components/projects/project-trash/project-trash.component';
+import { ProjectAddMemberComponent } from './Components/projects/project-add-member/project-add-member.component';
+import { TaskCreateComponent } from './Components/tasks/task-create/task-create.component';
+import { TaskEditComponent } from './Components/tasks/task-edit/task-edit.component';
+import { TaskTrashComponent } from './Components/tasks/task-trash/task-trash.component';
+import { ProjectTaskListComponent } from './Components/tasks/project-task-list/project-task-list.component';
 
 @NgModule({
   declarations: [
@@ -44,11 +44,12 @@ import { ProjectTasksComponent } from './Components/project-tasks/project-tasks.
     MainLayoutComponent,
     SidebarComponent,
     HeaderComponent,
-    TemplatesComponent,
+    TemplateListComponent,
     TemplateCreateComponent,
     TemplateDetailsComponent,
-    BoardComponent,
-    BoardsComponent,
+    ProjectBoardComponent,
+    BoardListComponent,
+    ProjectListComponent,
     ProjectCreateComponent,
     ProjectEditComponent,
     ProjectTrashComponent,
@@ -56,7 +57,7 @@ import { ProjectTasksComponent } from './Components/project-tasks/project-tasks.
     TaskCreateComponent,
     TaskEditComponent,
     TaskTrashComponent,
-    ProjectTasksComponent,
+    ProjectTaskListComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
   providers: [

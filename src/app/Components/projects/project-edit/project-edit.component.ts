@@ -2,12 +2,12 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ProjectService } from '../../services/project.service';
+import { ProjectService } from '../../../services/project.service';
 import {
   Project,
   ProjectRequest,
   ProjectStatus
-} from '../../models/project-model';
+} from '../../../models/project-model';
 
 @Component({
   selector: 'app-project-edit',

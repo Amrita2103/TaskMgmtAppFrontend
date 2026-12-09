@@ -2,13 +2,13 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { TaskService } from '../../services/task.service';
-import { BoardService } from '../../services/board.service';
-import { BoardColumn } from '../../models/board-model';
+import { TaskService } from '../../../services/task.service';
+import { BoardService } from '../../../services/board.service';
+import { BoardColumn } from '../../../models/board-model';
 import {
   CreateTaskRequest,
   TaskPriority
-} from '../../models/task-model';
+} from '../../../models/task-model';
 
 @Component({
   selector: 'app-task-create',

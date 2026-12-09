@@ -1,8 +1,8 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ProjectService } from '../../services/project.service';
-import { TrashedProject } from '../../models/project-model';
+import { ProjectService } from '../../../services/project.service';
+import { TrashedProject } from '../../../models/project-model';
 
 @Component({
   selector: 'app-project-trash',

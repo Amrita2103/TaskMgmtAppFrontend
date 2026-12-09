@@ -1,16 +1,16 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Project } from '../../models/project-model';
-import { ProjectService } from '../../services/project.service';
+import { Project } from '../../../models/project-model';
+import { ProjectService } from '../../../services/project.service';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
-  selector: 'app-projects',
+  selector: 'app-project-list',
   standalone: false,
-  styleUrl: './projects.component.scss',
-  templateUrl: './projects.component.html',
+  styleUrl: './project-list.component.scss',
+  templateUrl: './project-list.component.html',
 })
-export class ProjectsComponent implements OnInit{
+export class ProjectListComponent implements OnInit{
   projects = signal<Project[]>([]);
   isLoading = signal(false);
   errorMessage = signal('');

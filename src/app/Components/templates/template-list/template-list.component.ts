@@ -1,14 +1,14 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { KanbanTemplateService } from '../../services/kanban-template.service';
-import { KanbanTemplate } from '../../models/kanban-templates-model';
+import { KanbanTemplateService } from '../../../services/kanban-template.service';
+import { KanbanTemplate } from '../../../models/kanban-templates-model';
 
 @Component({
-  selector: 'app-templates',
+  selector: 'app-template-list',
   standalone: false,
-  styleUrl: './templates.component.scss',
-  templateUrl: './templates.component.html',
+  styleUrl: './template-list.component.scss',
+  templateUrl: './template-list.component.html',
 })
-export class TemplatesComponent implements OnInit{
+export class TemplateListComponent implements OnInit{
   templates = signal<KanbanTemplate[]>([]);
   isLoading = signal(false);
   errorMessage = signal('');

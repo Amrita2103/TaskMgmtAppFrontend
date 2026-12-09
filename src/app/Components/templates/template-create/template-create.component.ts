@@ -2,8 +2,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { CreateKanbanTemplateRequest } from '../../models/kanban-templates-model';
-import { KanbanTemplateService } from '../../services/kanban-template.service';
+import { CreateKanbanTemplateRequest } from '../../../models/kanban-templates-model';
+import { KanbanTemplateService } from '../../../services/kanban-template.service';
 
 @Component({
   selector: 'app-template-create',

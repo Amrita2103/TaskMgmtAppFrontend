@@ -1,82 +1,11 @@
-.projects-page {
-  max-width: 1000px;
-}
-
-h1 {
-  margin: 0 0 24px;
-  color: #111827;
-  font-size: 1.6rem;
-  font-weight: 600;
-}
-
-.project-card {
-  margin-bottom: 14px;
-  padding: 16px;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
-}
-
-.project-card h3 {
-  margin: 0;
-  color: #111827;
-  font-size: 1rem;
-}
-
-.project-card-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 8px;
-}
-
-
-.project-card p {
-  margin: 5px 0;
-  color: #6b7280;
-  font-size: 0.9rem;
-}
-.page-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 24px;
-}
-
-.page-heading h1 {
-    margin: 0;
-}
-
-.page-heading button {
-    padding: 10px 16px;
-    background-color: #111827;
-    color: #ffffff;
-    border: 1px solid #111827;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 0.9rem;
-}
-
-.delete-button {
-  background: #fff;
-  color: #c62828;
-  border: 1px solid #c62828;
-  border-radius: 5px;
-  padding: 8px 14px;
-  cursor: pointer;
-
-  &:hover:not(:disabled) {
-    background: #fff2f2;
-  }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-}
-
-.delete-error {
-  color: #c62828;
-  font-size: 14px;
-}
+.projects-page { width:100%; max-width:1200px; margin:0 auto; }
+.project-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr)); align-items:stretch; gap:16px; }
+.project-card { display:flex; flex-direction:column; min-width:0; margin:0; padding:20px; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+.project-card-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+.project-card h2 { margin:0 0 8px; color:var(--text-primary); font-size:17px; overflow-wrap:anywhere; }
+.project-card .project-description { flex:1; min-height:42px; margin:0 0 14px; color:var(--text-secondary); font-size:13px; overflow-wrap:anywhere; }
+.project-meta { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:14px; color:var(--text-muted); font-size:12px; }
+.project-admin-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:12px 0; border-top:1px solid var(--border); }
+.project-admin-actions button { min-width:0; white-space:normal; overflow-wrap:anywhere; }
+.project-open-button { width:100%; margin-top:4px; }
+.delete-error { color:var(--error); font-size:13px; }

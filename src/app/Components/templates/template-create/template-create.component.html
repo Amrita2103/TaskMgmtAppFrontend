@@ -1,5 +1,6 @@
 <div class="template-form">
-<h1>Create Template</h1>
+<a class="back-link" routerLink="/templates">← Back to templates</a>
+<header class="page-heading"><div><h1>Create template</h1><p>Define a template name, description, and ordered workflow columns.</p></div></header>
 
 <form [formGroup]="templateForm" (ngSubmit)="createTemplate()">
   <div>
@@ -30,12 +31,13 @@
     }
   </div>
 
-  <h2>Columns</h2>
+  <h2>Configured columns</h2>
+  <p class="form-hint">Add, rename, or remove columns in workflow order.</p>
 
   <div formArrayName="columns">
     @for (column of columns.controls; track $index; let i = $index) {
       <div [formGroupName]="i">
-        <h3>Column {{ i + 1 }}</h3>
+        <h3>{{ i + 1 }} · Column</h3>
 
         <label>Column Name</label>
         <input type="text" formControlName="name" placeholder="Enter column name" />
@@ -53,20 +55,20 @@
         }
 
         <button type="button" (click)="removeColumn(i)" [disabled]="columns.length <= 1">
-          Remove Column
+          Remove
         </button>
       </div>
     }
   </div>
 
-  <button type="button" (click)="addColumn()">Add Column</button>
+  <button class="secondary-button" type="button" (click)="addColumn()">＋ Add column</button>
 
   @if (errorMessage()) {
     <p>{{ errorMessage() }}</p>
   }
 
-  <button type="submit" [disabled]="isSubmitting()">
-    {{ isSubmitting() ? 'Creating...' : 'Create Template' }}
+  <button class="primary-button" type="submit" [disabled]="isSubmitting()">
+    {{ isSubmitting() ? 'Saving...' : 'Save template' }}
   </button>
 </form>
 </div>

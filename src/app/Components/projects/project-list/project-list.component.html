@@ -1,73 +1,39 @@
 <div class="projects-page">
-<div class="page-heading">
+  <header class="page-heading">
+    <div><h1>Projects</h1><p>View and open active projects in your workspace.</p></div>
+    <div class="page-actions">
+      <button class="secondary-button" type="button" (click)="openTrash()">View trash</button>
+      <button class="primary-button" type="button" (click)="openCreateProject()">Create project</button>
+    </div>
+  </header>
 
-    <h1>My Projects</h1>
+  @if (isLoading()) { <p role="status">Loading projects...</p> }
+  @if (errorMessage()) { <p class="error-message" role="alert">{{ errorMessage() }}</p> }
+  @if (deleteError()) { <p class="error-message" role="alert">{{ deleteError() }}</p> }
 
-    <button type="button" (click)="openCreateProject()">
-        Create Project
-    </button>
-
-    <button type="button" (click)="openTrash()">
-        View Trash
-    </button>
-
-</div>
-
-@if (isLoading()) { <p>Loading Projects...</p> }
-@if (errorMessage()) { <p>{{ errorMessage() }}</p> }
-@if (deleteError()) { <p class="delete-error">{{ deleteError() }}</p>}
-
-
-@if (!isLoading() && !errorMessage()) {
-    @if(projects().length === 0) {
-        <p>You don't have any projects yet.</p>
-    }
-
-    @for (project of projects(); track project.projectId){
-        <div class="project-card">
-            <div class="project-card-heading">
-                <h3>{{ project.name }}</h3>
-                <button type="button" (click)="openBoard(project.projectId)">
-                    View Board
-                </button>
-                 @if (project.myRole === 'Admin') {
-                 <button
-                 type="button"
-                 class="edit-button"
-                 (click)="openEditProject(project.projectId)">
-                 Edit Project
-                 </button>
-                  <button
-                   type="button"
-                   class="delete-button"
-                   (click)="deleteProject(project)"
-                   [disabled]="deletingProjectId() !== null">
-
-                   {{ deletingProjectId() === project.projectId
-                  ? 'Deleting...'
-                  : 'Delete Project' }}
-
-                 </button>
-                 <button
-                 type="button"
-                 class="add-member-button"
-                 (click)="openAddMember(project.projectId)">
-                 Add Member
-                 </button>
-                 <button type="button"
-                 (click)="openAllTasks(project.projectId)">
-                 View All Tasks
-                 </button>
+  @if (!isLoading() && !errorMessage()) {
+    @if (projects().length === 0) {
+      <section class="empty-state"><h2>No projects yet</h2><p>Create your first project to organize boards, sprints, and tasks.</p><button class="primary-button" type="button" (click)="openCreateProject()">Create project</button></section>
+    } @else {
+      <section class="project-grid" aria-label="Projects">
+        @for (project of projects(); track project.projectId) {
+          <article class="project-card">
+            <div class="project-card-heading"><span class="project-icon" aria-hidden="true">P</span><span class="status-pill">{{ project.status }}</span></div>
+            <h2>{{ project.name }}</h2>
+            <p class="project-description">{{ project.description || 'No project description provided.' }}</p>
+            <div class="project-meta"><span>{{ project.myRole }}</span>@if (project.dueDate) { <span>Due {{ project.dueDate }}</span> }</div>
+            @if (project.myRole === 'Admin') {
+              <div class="project-admin-actions">
+                <button type="button" class="secondary-button" (click)="openEditProject(project.projectId)">Edit</button>
+                <button type="button" class="danger-button" (click)="deleteProject(project)" [disabled]="deletingProjectId() !== null">{{ deletingProjectId() === project.projectId ? 'Deleting...' : 'Delete' }}</button>
+                <button type="button" class="secondary-button" (click)="openAddMember(project.projectId)">Members</button>
+                <button type="button" class="secondary-button" (click)="openAllTasks(project.projectId)">All tasks</button>
+              </div>
             }
-            </div>
-            <p>{{ project.description }}</p>
-            <p>Status: {{project.status}}</p>
-            <p>Role: {{project.myRole}}</p>
-
-            @if (project.dueDate) {
-                <p>Due date: {{project.dueDate}}</p>
-            }
-        </div>
+            <button class="primary-button project-open-button" type="button" (click)="openBoard(project.projectId)">Open board</button>
+          </article>
+        }
+      </section>
     }
-}
+  }
 </div>

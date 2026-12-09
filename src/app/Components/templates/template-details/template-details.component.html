@@ -1,7 +1,5 @@
 <div class="template-details">
-<button type="button" (click)="goBack()">
-  Back to Templates
-</button>
+<a class="back-link" routerLink="/templates">← Back to templates</a>
 
 
 @if (isLoading()) {
@@ -17,18 +15,13 @@
 @if (template(); as currentTemplate) {
 
 
-  <h1>{{ currentTemplate.name }}</h1>
+  <header class="page-heading"><div><h1>{{ currentTemplate.name }}</h1><p>{{ currentTemplate.description || 'Reusable workflow template.' }}</p></div><span class="status-pill">{{currentTemplate.columns.length}} columns</span></header>
 
 
-  <p>
-    {{ currentTemplate.description || 'No description available.' }}
-  </p>
+  <p class="template-created">Created {{ currentTemplate.createdAt | date }}</p>
 
 
-  <p>Created: {{ currentTemplate.createdAt | date }}</p>
-
-
-  <h2>Columns</h2>
+  <h2>Configured columns</h2>
 
 
   @for (
@@ -36,7 +29,7 @@
     track column.templateColumnId
   ) {
     <div class="column-card">
-      <h3>{{ column.position }}. {{ column.name }}</h3>
+      <span class="column-position">{{ column.position < 10 ? '0' + column.position : column.position }}</span><h3>{{ column.name }}</h3>
 
 
       <p>

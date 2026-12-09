@@ -1,46 +1,19 @@
-.template-form {
-  max-width: 720px;
-}
-
-h1,
-h2,
-h3 {
-  color: #111827;
-  font-weight: 600;
-}
-
-h1 {
-  margin: 0 0 24px;
-}
-
-h2 {
-  margin: 28px 0 16px;
-  font-size: 1.15rem;
-}
-
-h3 {
-  margin: 0 0 14px;
-  font-size: 1rem;
-}
-
-form > div,
-[formGroupName] {
-  margin-bottom: 18px;
-}
-
-label {
-  display: block;
-  margin: 12px 0 6px;
-  color: #374151;
-  font-size: 0.9rem;
-}
-
-[formGroupName] {
-  padding: 16px;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
-}
-
-button {
-  margin: 6px 8px 0 0;
-}
+.template-form { width:min(100%,820px); margin:0 auto; }
+.back-link { display:inline-flex; margin:0 0 14px; color:var(--brand-primary); font-size:13px; text-decoration:none; }
+.page-heading { display:block; margin:0 0 20px; }
+.page-heading h1 { margin:0 0 6px; color:var(--text-primary); font-size:24px; letter-spacing:-.02em; }
+.page-heading p { margin:0; color:var(--text-secondary); font-size:13px; }
+.template-form form { padding:24px; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+.template-form form > div:not([formArrayName]) { margin:0 0 16px; }
+.template-form h2 { margin:24px 0 4px; color:var(--text-primary); font-size:18px; }
+.template-form h3 { margin:0 0 12px; color:var(--text-primary); font-size:14px; }
+.form-hint { margin:0 0 14px; color:var(--text-secondary); font-size:13px; }
+.template-form label { display:block; margin:0 0 6px; color:var(--text-primary); font-size:13px; font-weight:500; }
+.template-form input, .template-form textarea { display:block; width:100%; min-height:42px; margin:0 0 12px; padding:10px 12px; border:1px solid var(--border); border-radius:6px; color:var(--text-primary); background:var(--surface); }
+.template-form textarea { min-height:96px; resize:vertical; }
+.template-form [formGroupName] { display:grid; grid-template-columns:minmax(0,1fr); gap:2px; margin:0 0 12px; padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--surface-subtle); }
+.template-form [formGroupName] input { margin-bottom:8px; }
+.template-form [formGroupName] button { justify-self:start; margin-top:2px; }
+.template-form .primary-button { margin-top:14px; }
+.template-form .error-message { color:var(--error); font-size:12px; }
+@media(max-width:600px) { .template-form form { padding:16px; } }

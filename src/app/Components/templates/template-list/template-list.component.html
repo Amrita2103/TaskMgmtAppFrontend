@@ -1,43 +1,42 @@
 <div class="templates-page">
-<div class="page-heading">
-    <h1>My Templates</h1>
-    <button type="button" routerLink="/templates/create">Create Template</button>
-</div>
+<header class="page-heading"><div><h1>Templates</h1><p>Reusable board column structures for your recurring workflows.</p></div><button class="primary-button" type="button" routerLink="/templates/create">＋ Create template</button></header>
 
 @if (isLoading()) {
-    <p>Loading Templates</p>
+    <p role="status">Loading templates...</p>
 }
 
 @if (errorMessage()) {
-    <p>{{errorMessage()}}</p>
+    <p class="error-message" role="alert">{{errorMessage()}}</p>
 }
 
 @if (deleteError()) {
-    <p>{{deleteError()}}</p>
+    <p class="error-message" role="alert">{{deleteError()}}</p>
 }
 
 @if (!isLoading() && !errorMessage()) {
     @if(templates().length === 0) {
-        <p>You don't have any templates yet.</p>
+        <section class="empty-state"><h2>No templates yet</h2><p>Create a board template to reuse your preferred column setup.</p><a class="primary-button" routerLink="/templates/create">＋ Create template</a></section>
     }
 
+    <section class="templates-grid" aria-label="Templates">
     @for (template of templates(); track template.templateId){
         <div class="template-card">
+            <div class="template-card-heading"><span class="template-icon" aria-hidden="true">▦</span><span>{{template.columns.length}} columns</span></div>
             <h3>{{ template.name }}</h3>
             <p>{{ template.description }}</p>
-            <p>columns: {{template.columns.length}}</p>
-            <ul>
+            <ul class="template-columns">
                 @for (column of template.columns; track column.templateColumnId){
                     <li>{{column.position}}.{{column.name}}</li>
                 }
             </ul>
-            <button type = "button" [routerLink]="['/templates', template.templateId]">View Details</button>
-            <button type="button" (click)="deleteTemplate(template.templateId)" [disabled]="deletingTemplateId() === template.templateId">
+            <button class="secondary-button" type="button" [routerLink]="['/templates', template.templateId]">View details →</button>
+            <button class="danger-button" type="button" (click)="deleteTemplate(template.templateId)" [disabled]="deletingTemplateId() === template.templateId">
                 {{
                     deletingTemplateId() === template.templateId ? 'Deleting..' : 'Delete'
                 }}
             </button>
         </div>
     }
+    </section>
 }
 </div>

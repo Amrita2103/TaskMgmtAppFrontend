@@ -16,20 +16,22 @@
 
     <section class="boards-grid" aria-label="My boards">
     @for (board of boards(); track board.boardId) {
-      <div class="board-card">
-        <span class="board-card-icon" aria-hidden="true">▦</span>
-        <div>
-          <h3>{{ board.projectName }}</h3>
-          <p class="board-name">{{ board.name }}</p>
-          <p>{{ board.columns.length }} columns</p>
-        </div>
+      <article class="board-card">
+        <header class="board-card-heading">
+          <span class="board-card-icon" aria-hidden="true">▦</span>
+          <div>
+            <h3 [title]="board.projectName">{{ board.projectName }}</h3>
+            <p class="board-name">{{ board.name }}</p>
+          </div>
+        </header>
 
-        <button type="button"
-                class="primary-button"
-                (click)="openBoard(board.projectId)">
-          View board →
-        </button>
-      </div>
+        <div class="board-card-footer">
+          <p>{{ board.columns.length }} {{ board.columns.length === 1 ? 'column' : 'columns' }}</p>
+          <button type="button" class="primary-button" (click)="openBoard(board.projectId)">
+            View board →
+          </button>
+        </div>
+      </article>
     }
     </section>
   }

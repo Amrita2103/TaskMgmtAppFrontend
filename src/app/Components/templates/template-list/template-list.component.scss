@@ -1,5 +1,12 @@
 .templates-page {
-  max-width: 1000px;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
 }
 
 h1 {

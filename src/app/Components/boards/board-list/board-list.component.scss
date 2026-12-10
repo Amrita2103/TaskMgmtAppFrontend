@@ -1,5 +1,6 @@
 .boards-page {
-  max-width: 1000px;
+  max-width: 1200px;
+  margin-inline: auto;
 }
 
 .page-heading {
@@ -14,26 +15,64 @@ h1 {
 }
 
 .board-card {
+  --board-icon-size: 42px;
+  --board-icon-gap: 12px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 14px;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
   padding: 16px;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.board-card-icon {
+  align-self: flex-start;
+  width: var(--board-icon-size);
+  height: var(--board-icon-size);
+  font-size: 22px;
+}
+
+.board-card-heading {
+  display: grid;
+  grid-template-columns: var(--board-icon-size) minmax(0, 1fr);
+  gap: var(--board-icon-gap);
+  align-items: start;
+  text-align: left;
 }
 
 .board-card h3 {
-  margin: 0 0 8px;
-  color: #111827;
+  margin: 0;
   font-size: 1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .board-card p {
-  margin: 5px 0;
-  color: #6b7280;
+  margin: 0;
   font-size: 0.9rem;
+}
+
+.board-card-heading .board-name {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.board-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.board-card-footer button {
+  margin-left: auto;
+}
+
+.board-card-footer p {
+  margin-left: calc(var(--board-icon-size) + var(--board-icon-gap));
 }
 
 .error-message {

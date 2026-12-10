@@ -9,29 +9,159 @@
 
   @if (!isLoading() && !errorMessage()) {
     <section class="dashboard-metrics" aria-label="Workspace summary">
-      <article class="metric-card"><span>Assigned to me</span><strong>{{ tasks().length }}</strong><small>Across {{ projects().length }} projects</small></article>
+      <article class="metric-card"><span>My Tasks</span><strong>{{ tasks().length }}</strong><small>Across {{ projects().length }} projects</small></article>
       <article class="metric-card"><span>Due this week</span><strong>{{ dueThisWeekCount }}</strong><small>Tasks with upcoming due dates</small></article>
       <article class="metric-card"><span>Active projects</span><strong>{{ projects().length }}</strong><small>Projects in your workspace</small></article>
     </section>
 
     <section class="dashboard-section">
-      <div class="section-heading"><h2>My tasks</h2><a routerLink="/boards">View boards</a></div>
+      <div class="section-heading"><h2> Assigned To Me</h2><a routerLink="/boards">View boards</a></div>
+      <div class="dashboard-search">
+        <input #taskSearch type="search" aria-label="Search assigned tasks"
+          [value]="taskFilters().query"
+          placeholder="Search tasks by name" (input)="updateTaskFilter('query', taskSearch.value)">
+        <details #taskFilterPanel class="dashboard-filters"
+          (document:click)="closeFilterOnOutsideClick(taskFilterPanel, $event)"
+          (keydown.escape)="closeFilterPanel(taskFilterPanel)">
+          <summary aria-label="Filter assigned tasks"
+            [class.filters-active]="taskFilters().priority || taskFilters().dueDate">
+            <span class="dashboard-filter-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="dashboard-filter-panel">
+            <label>
+              Priority
+              <select #taskPriority
+                [value]="taskFilters().priority"
+                (change)="updateTaskFilter('priority', taskPriority.value); closeFilterPanel(taskFilterPanel)">
+                <option value="">All priorities</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </label>
+            <label>
+              Due date
+              <input #taskDueDate type="date"
+                [value]="taskFilters().dueDate"
+                (change)="updateTaskFilter('dueDate', taskDueDate.value); closeFilterPanel(taskFilterPanel)">
+            </label>
+          </div>
+        </details>
+        <button class="dashboard-filter-reset" type="button" aria-label="Reset task filters"
+          title="Reset task search and filters"
+          (click)="resetTaskFilters(taskResults)">
+          <span aria-hidden="true">↺</span>
+        </button>
+      </div>
+      <div #taskResults>
       @if (tasks().length === 0) { <div class="empty-state"><h2>No tasks yet</h2><p>Tasks assigned to you will appear here.</p></div> }
+      @else if (taskPageCount() === 0) {
+        <p class="empty-state" role="status">No tasks match your search or filters.</p>
+      }
       @else {
         <div class="dashboard-task-list">
-          @for (task of tasks().slice(0, 8); track task.taskId) {
+          @for (task of visibleTasks(); track task.taskId) {
             <article class="dashboard-task"><div><h3>{{ task.title }}</h3><p>{{ task.columnName }} · {{ task.priority }}</p></div>@if (task.dueDate) { <time>{{ task.dueDate | date:'mediumDate' }}</time> }</article>
           }
         </div>
+        @if (taskPageCount() > 1) {
+          <nav class="dashboard-task-pagination" aria-label="Assigned tasks pagination">
+            <button
+              type="button"
+              aria-label="Previous page"
+              (click)="changeTaskPage(taskPage() - 1)"
+              [disabled]="taskPage() === 1">
+              <span aria-hidden="true">«</span>
+            </button>
+
+            <span aria-live="polite">Page {{ taskPage() }} of {{ taskPageCount() }}</span>
+
+            <button
+              type="button"
+              aria-label="Next page"
+              (click)="changeTaskPage(taskPage() + 1)"
+              [disabled]="taskPage() === taskPageCount()">
+              <span aria-hidden="true">»</span>
+            </button>
+          </nav>
+        }
       }
+      </div>
     </section>
 
     <section class="dashboard-section">
       <div class="section-heading"><h2>Active projects</h2><a routerLink="/projects">All projects</a></div>
+      <div class="dashboard-search">
+        <input #projectSearch type="search" aria-label="Search active projects"
+          [value]="projectFilters().query"
+          placeholder="Search projects by name" (input)="updateProjectFilter('query', projectSearch.value)">
+        <details #projectFilterPanel class="dashboard-filters"
+          (document:click)="closeFilterOnOutsideClick(projectFilterPanel, $event)"
+          (keydown.escape)="closeFilterPanel(projectFilterPanel)">
+          <summary aria-label="Filter active projects"
+            [class.filters-active]="projectFilters().status || projectFilters().role">
+            <span class="dashboard-filter-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="dashboard-filter-panel">
+            <label>
+              Project status
+              <select #projectStatus
+                [value]="projectFilters().status"
+                (change)="updateProjectFilter('status', projectStatus.value); closeFilterPanel(projectFilterPanel)">
+                <option value="">All statuses</option>
+                <option value="Active">Active</option>
+                <option value="InProgress">In progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </label>
+            <label>
+              Role
+              <select #projectRole
+                [value]="projectFilters().role"
+                (change)="updateProjectFilter('role', projectRole.value); closeFilterPanel(projectFilterPanel)">
+                <option value="">All roles</option>
+                <option value="Member">Member</option>
+                <option value="Admin">Admin</option>
+              </select>
+            </label>
+          </div>
+        </details>
+        <button class="dashboard-filter-reset" type="button" aria-label="Reset project filters"
+          title="Reset project search and filters"
+          (click)="resetProjectFilters(projectResults)">
+          <span aria-hidden="true">↺</span>
+        </button>
+      </div>
+      <div #projectResults>
+      @if (projects().length > 0 && projectPageCount() === 0) {
+        <p class="empty-state" role="status">No projects match your search or filters.</p>
+      }
       <div class="dashboard-projects">
-        @for (project of projects().slice(0, 4); track project.projectId) {
+        @for (project of visibleProjects(); track project.projectId) {
           <button class="dashboard-project" type="button" (click)="openProject(project.projectId)"><strong>{{ project.name }}</strong><span>{{ project.status }} · {{ project.myRole }}</span></button>
         }
+      </div>
+      @if (projectPageCount() > 1) {
+     <nav class="dashboard-task-pagination" aria-label="Active projects pagination">
+    <button
+      type="button"
+      aria-label="Previous project page"
+      (click)="changeProjectPage(projectPage() - 1)"
+      [disabled]="projectPage() === 1">
+      <span aria-hidden="true">«</span>
+    </button>
+
+    <span aria-live="polite">Page {{ projectPage() }} of {{ projectPageCount() }}</span>
+
+    <button
+      type="button"
+      aria-label="Next project page"
+      (click)="changeProjectPage(projectPage() + 1)"
+      [disabled]="projectPage() === projectPageCount()">
+      <span aria-hidden="true">»</span>
+    </button>
+  </nav>
+}
       </div>
     </section>
   }

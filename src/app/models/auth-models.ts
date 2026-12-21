@@ -2,7 +2,15 @@
 export interface SignUpRequest {
   name: string;
   email: string;
-  password: string;
+}
+
+export interface SignUpResponse {
+  message: string;
+}
+
+export interface VerifyEmailResponse {
+  message: string;
+  passwordSetupToken: string;
 }
 
 export interface LoginRequest{

@@ -19,9 +19,13 @@ import { TaskCreateComponent } from './Components/tasks/task-create/task-create.
 import { TaskEditComponent } from './Components/tasks/task-edit/task-edit.component';
 import { TaskTrashComponent } from './Components/tasks/task-trash/task-trash.component';
 import { ProjectTaskListComponent } from './Components/tasks/project-task-list/project-task-list.component';
+import { VerifyEmailComponent } from './Components/verify-email/verify-email.component';
+import { PasswordSetupComponent } from './Components/password-setup/password-setup.component';
 const routes: Routes = [
   { path: 'login', component: LoginComponent, canActivate: [guestGuard] },
   { path: 'signup', component: SignupComponent, canActivate: [guestGuard] },
+  { path: 'verify-email', component: VerifyEmailComponent },
+  { path: 'password-setup', component: PasswordSetupComponent },
   {
     path: '', component: MainLayoutComponent, canActivate: [authGuard], children: [
       {path: 'home', component: HomeComponent},

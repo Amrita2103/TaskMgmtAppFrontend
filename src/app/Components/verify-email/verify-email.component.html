@@ -1,0 +1,54 @@
+<div class="verify-container">
+  <div class="auth-brand"><span class="brand-mark">TF</span><span>TaskFlow</span></div>
+  <span class="auth-kicker">Account setup</span>
+
+  @if (isVerifying) {
+    <h2>Verifying your email…</h2>
+    <p class="auth-intro" role="status">Please wait while we check your verification link.</p>
+  } @else if (success) {
+    <div class="success-icon" aria-hidden="true">✓</div>
+    <h2>Password set</h2>
+    <p class="auth-intro">Your email is verified and your password is ready. You can now log in.</p>
+    <button type="button" (click)="goToLogin()">Continue to login</button>
+  } @else if (passwordSetupToken) {
+    <h2>Set your password</h2>
+    <p class="auth-intro">Your email is verified. Choose a password to finish setting up your account.</p>
+
+    <form [formGroup]="passwordForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" autocomplete="new-password" />
+        @if (passwordForm.controls.password.touched && passwordForm.controls.password.hasError('required')) {
+          <small class="error">Password is required.</small>
+        }
+        @if (passwordForm.controls.password.hasError('minlength')) {
+          <small class="error">Password must be at least 8 characters.</small>
+        }
+        @if (passwordForm.controls.password.hasError('maxlength')) {
+          <small class="error">Password must be 128 characters or fewer.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm password</label>
+        <input id="confirmPassword" type="password" formControlName="confirmPassword" autocomplete="new-password" />
+        @if (passwordForm.controls.confirmPassword.touched && passwordForm.controls.confirmPassword.hasError('required')) {
+          <small class="error">Please confirm your password.</small>
+        }
+        @if (passwordForm.controls.confirmPassword.touched && passwordForm.hasError('passwordMismatch')) {
+          <small class="error">Passwords do not match.</small>
+        }
+      </div>
+
+      <button type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Saving password...' : 'Set password' }}</button>
+    </form>
+  } @else {
+    <h2>Unable to verify email</h2>
+    <p class="error" role="alert">{{ errorMessage }}</p>
+    <a routerLink="/signup">Return to sign up</a>
+  }
+
+  @if (errorMessage && passwordSetupToken) {
+    <p class="error" role="alert">{{ errorMessage }}</p>
+  }
+</div>

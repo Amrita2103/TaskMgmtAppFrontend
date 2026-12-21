@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, Injectable, signal } from '@angular/core';
 import { Observable, finalize, firstValueFrom, shareReplay, tap } from 'rxjs';
-import { SignUpRequest } from '../models/auth-models';
+import { SignUpRequest, SignUpResponse, VerifyEmailResponse } from '../models/auth-models';
 import { AuthResponse,LoginRequest,UserProfile } from '../models/auth-models';
 import { environment } from '../../environments/environment';
 
@@ -31,11 +31,21 @@ export class AuthService {
       .pipe(tap((response) => this.storeSession(response)));
   }
 
-  // Creates the account; the backend logs the new user in (201 + refresh cookie).
-  signup(request: SignUpRequest): Observable<AuthResponse> {
-    return this.http
-      .post<AuthResponse>(`${this.apiUrl}/signup`, request)
-      .pipe(tap((response) => this.storeSession(response)));
+  // Starts account registration; the backend sends an email verification link.
+  signup(request: SignUpRequest): Observable<SignUpResponse> {
+    return this.http.post<SignUpResponse>(`${this.apiUrl}/signup`, request);
+  }
+
+  resendVerification(email: string): Observable<SignUpResponse> {
+    return this.http.post<SignUpResponse>(`${this.apiUrl}/resend-verification`, { email });
+  }
+
+  verifyEmail(token: string): Observable<VerifyEmailResponse> {
+    return this.http.post<VerifyEmailResponse>(`${this.apiUrl}/verify-email`, { token });
+  }
+
+  completePasswordSetup(token: string, password: string): Observable<SignUpResponse> {
+    return this.http.post<SignUpResponse>(`${this.apiUrl}/complete-password-setup`, { token, password });
   }
 
   getMe(): Observable<UserProfile> {

@@ -1,5 +1,29 @@
 <div class="verify-container">
-  <div class="auth-brand"><span class="brand-mark">TF</span><span>TaskFlow</span></div>
+  <div class = "auth-brand">
+    <span class = "brand-mark">TF</span>
+    <span>TaskFlow</span>
+  </div>
+
+  <span class="auth-kicker">Account Verification</span>
+  @if(isVerifying){
+    <h2>Verifying your email...</h2>
+    <p class="auth-intro" role="status">
+      Please wait while we verify your email address.
+    </p>
+  }@else {
+    <div class="error-icon" aria-hidden="true">!</div>
+    <h2>Unable to verify email</h2>
+    <p class="error" role="start">{{errorMessage}}</p>
+    <a routerLink="/signup">return to sign up</a>
+  }
+</div>
+
+
+<!-- <div class="verify-container">
+  <div class="auth-brand">
+    <span class="brand-mark">TF</span>
+    <span>TaskFlow</span>
+  </div>
   <span class="auth-kicker">Account setup</span>
 
   @if (isVerifying) {
@@ -51,4 +75,4 @@
   @if (errorMessage && passwordSetupToken) {
     <p class="error" role="alert">{{ errorMessage }}</p>
   }
-</div>
+</div> -->

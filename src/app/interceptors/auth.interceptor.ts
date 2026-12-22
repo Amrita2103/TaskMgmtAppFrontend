@@ -7,7 +7,7 @@ import { environment } from '../../environments/environment';
 
 // Endpoints that must NOT get a bearer token or trigger refresh-on-401.
 // (logout-all and me are NOT listed: they need the token.)
-const PUBLIC_AUTH_ENDPOINTS = /^auth\/(login|signup|refresh|logout)(\?|$)/;
+const PUBLIC_AUTH_ENDPOINTS = /^auth\/(login|signup|refresh|logout|verify-email|complete-password-setup|resend-verification)(\?|$)/;
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);

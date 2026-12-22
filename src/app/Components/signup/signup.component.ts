@@ -5,6 +5,8 @@ import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { ApiProblem } from '../../models/auth-models';
 import { AuthService } from '../../services/auth.service';
+import { NgZone } from '@angular/core';
+import { ChangeDetectorRef } from '@angular/core';
 
 function notBlank(control: AbstractControl): ValidationErrors | null {
   return typeof control.value === 'string' && !control.value.trim() ? { blank: true } : null;
@@ -19,6 +21,8 @@ function notBlank(control: AbstractControl): ValidationErrors | null {
 export class SignupComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly ngZone = inject(NgZone);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   signupForm = new FormGroup({
     name: new FormControl('', {
@@ -49,10 +53,14 @@ export class SignupComponent {
 
     this.authService
       .signup({ name: name.trim(), email: email.trim() })
-      .pipe(finalize(() => (this.isSubmitting = false)))
-      .subscribe({
-        next: () => (this.verificationDialogOpen = true),
-        error: (error: HttpErrorResponse) => {
+      .pipe(finalize(() => {
+        this.isSubmitting = false}))
+        .subscribe({
+          next: () => {
+            this.verificationDialogOpen = true
+            this.cdr.detectChanges();
+          },
+          error: (error: HttpErrorResponse) => {
           if (error.status === 409) {
             this.errorMessage = 'An account with this email already exists.';
           } else if (error.status === 400) {

@@ -48,11 +48,11 @@
 
         </div>
 
-        <button type="submit" [disabled]="isSubmitting">
-            {{isSubmitting ? 'Logging in...' : 'Log in'}}
+        <button type="submit" [disabled]="isSubmitting()">
+            {{isSubmitting() ? 'Logging in...' : 'Log in'}}
         </button>
-        @if (errorMessage) { <p class="error">{{ errorMessage }}</p> }
-        @if (successMessage) { <p class="success">{{ successMessage }}</p> }
+        @if (errorMessage()) { <p class="error">{{ errorMessage() }}</p> }
+        @if (successMessage()) { <p class="success">{{ successMessage() }}</p> }
 
     </form>
 

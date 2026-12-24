@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -31,10 +31,10 @@ export class LoginComponent {
     })
   });
 
-  isSubmitting = false;
+  readonly isSubmitting = signal(false);
 
-  errorMessage = '';
-  successMessage = '';
+  readonly errorMessage = signal('');
+  readonly successMessage = signal('');
 
   constructor(
     private authService: AuthService,
@@ -44,29 +44,29 @@ export class LoginComponent {
 
   onSubmit(): void {
 
-    if (this.loginForm.invalid || this.isSubmitting) {
+    if (this.loginForm.invalid || this.isSubmitting()) {
       this.loginForm.markAllAsTouched();
       return;
     }
 
-    this.isSubmitting = true;
+    this.isSubmitting.set(true);
 
-    this.errorMessage = '';
-    this.successMessage = '';
+    this.errorMessage.set('');
+    this.successMessage.set('');
 
     const credentials = this.loginForm.getRawValue();
 
     this.authService.login(credentials)
       .pipe(
         finalize(() => {
-          this.isSubmitting = false;
+          this.isSubmitting.set(false);
         })
       )
       .subscribe({
         next: (response) => {
 
           if (!response.accessToken) {
-            this.errorMessage = 'Unexpected server response.';
+            this.errorMessage.set('Unexpected server response.');
             return;
           }
           this.loginForm.controls.password.reset();
@@ -76,13 +76,13 @@ export class LoginComponent {
         error: (error: HttpErrorResponse) => {
 
           if (error.status === 401) {
-            this.errorMessage = 'Invalid email or password.';
+            this.errorMessage.set('Invalid email or password.');
           }
           else if (error.status === 0) {
-            this.errorMessage = 'Unable to connect to the server.';
+            this.errorMessage.set('Unable to connect to the server.');
           }
           else {
-            this.errorMessage = 'Login failed. Please try again.';
+            this.errorMessage.set('Login failed. Please try again.');
           }
         }
       });

@@ -5,7 +5,7 @@
   </div>
 
   <span class="auth-kicker">Account Verification</span>
-  @if(isVerifying){
+  @if(isVerifying()){
     <h2>Verifying your email...</h2>
     <p class="auth-intro" role="status">
       Please wait while we verify your email address.
@@ -13,7 +13,7 @@
   }@else {
     <div class="error-icon" aria-hidden="true">!</div>
     <h2>Unable to verify email</h2>
-    <p class="error" role="start">{{errorMessage}}</p>
+    <p class="error" role="start">{{errorMessage()}}</p>
     <a routerLink="/signup">return to sign up</a>
   }
 </div>
@@ -26,7 +26,7 @@
   </div>
   <span class="auth-kicker">Account setup</span>
 
-  @if (isVerifying) {
+  @if (isVerifying()) {
     <h2>Verifying your email…</h2>
     <p class="auth-intro" role="status">Please wait while we check your verification link.</p>
   } @else if (success) {
@@ -68,11 +68,11 @@
     </form>
   } @else {
     <h2>Unable to verify email</h2>
-    <p class="error" role="alert">{{ errorMessage }}</p>
+    <p class="error" role="alert">{{ errorMessage() }}</p>
     <a routerLink="/signup">Return to sign up</a>
   }
 
-  @if (errorMessage && passwordSetupToken) {
-    <p class="error" role="alert">{{ errorMessage }}</p>
+  @if (errorMessage() && passwordSetupToken) {
+    <p class="error" role="alert">{{ errorMessage() }}</p>
   }
 </div> -->

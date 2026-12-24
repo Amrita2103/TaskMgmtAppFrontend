@@ -1,7 +1,7 @@
 import { HttpErrorResponse, HttpInterceptorFn, HttpRequest } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, switchMap, throwError } from 'rxjs';
+import { catchError, switchMap, throwError} from 'rxjs';
 import { AuthService } from '../services/auth.service';
 import { environment } from '../../environments/environment';
 
@@ -14,11 +14,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
 
   const apiPrefix = `${environment.apiUrl}/`;
-  if (
-    !req.url.startsWith(apiPrefix) ||
-    PUBLIC_AUTH_ENDPOINTS.test(req.url.slice(apiPrefix.length))
-  ) {
-    return next(req);
+  if (!req.url.startsWith(apiPrefix) ||
+      PUBLIC_AUTH_ENDPOINTS.test(req.url.slice(apiPrefix.length)))
+  {
+    return next(req); 
   }
 
   const withToken = (r: HttpRequest<unknown>) => {

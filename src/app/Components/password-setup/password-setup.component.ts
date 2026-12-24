@@ -29,7 +29,6 @@ export class PasswordSetupComponent {
 
   isSubmitting = false;
   errorMessage = '';
-  success = false;
 
   onSubmit(): void {
     if (!this.token) {
@@ -47,14 +46,9 @@ export class PasswordSetupComponent {
       .pipe(finalize(() => (this.isSubmitting = false)))
       .subscribe({
         next: () => {
-          this.isSubmitting = false; 
-          this.cdr.detectChanges();
+          void this.router.navigateByUrl('/login');
         },
         error: () => (this.errorMessage = 'Password setup link is invalid, expired, or already used. Please start again.'),
       });
-  }
-
-  goToLogin(): void {
-    void this.router.navigateByUrl('/login');
   }
 }

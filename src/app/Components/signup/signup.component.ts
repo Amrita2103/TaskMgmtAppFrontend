@@ -58,7 +58,11 @@ export class SignupComponent {
           error: (error: HttpErrorResponse) => {
           if (error.status === 409) {
             this.errorMessage.set('An account with this email already exists.');
-          } else if (error.status === 400) {
+          } 
+          else if (error.status === 429) {
+            this.errorMessage.set('Too many attempts. Please wait a few minutes and try again.');
+          }
+          else if (error.status === 400) {
             const problem = error.error as ApiProblem | null;
             for (const [field, messages] of Object.entries(problem?.errors ?? {})) {
               const control = this.signupForm.get(field.charAt(0).toLowerCase() + field.slice(1));
@@ -68,9 +72,11 @@ export class SignupComponent {
               }
             }
             this.errorMessage.set(problem?.title ?? 'Please check your details and try again.');
-          } else if (error.status === 0) {
+          } 
+          else if (error.status === 0) {
             this.errorMessage.set('Unable to connect to the server.');
-          } else {
+          } 
+          else {
             this.errorMessage.set('Sign up failed. Please try again.');
           }
         },

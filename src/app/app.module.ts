@@ -36,6 +36,7 @@ import { TaskTrashComponent } from './Components/tasks/task-trash/task-trash.com
 import { ProjectTaskListComponent } from './Components/tasks/project-task-list/project-task-list.component';
 import { VerifyEmailComponent } from './Components/verify-email/verify-email.component';
 import { PasswordSetupComponent } from './Components/password-setup/password-setup.component';
+import { ResendVerificationComponent } from './Components/resend-verification/resend-verification.component';
 
 @NgModule({
   declarations: [
@@ -62,6 +63,7 @@ import { PasswordSetupComponent } from './Components/password-setup/password-set
     ProjectTaskListComponent,
     VerifyEmailComponent,
     PasswordSetupComponent,
+    ResendVerificationComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
   providers: [

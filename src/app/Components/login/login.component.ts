@@ -64,7 +64,6 @@ export class LoginComponent {
       )
       .subscribe({
         next: (response) => {
-
           if (!response.accessToken) {
             this.errorMessage.set('Unexpected server response.');
             return;
@@ -74,8 +73,10 @@ export class LoginComponent {
         },
 
         error: (error: HttpErrorResponse) => {
-
-          if (error.status === 401) {
+          if (error.status === 429) {
+            this.errorMessage.set('Too many attempts. Please wait a few minutes and try again.');
+          }
+          else if (error.status === 401) {
             this.errorMessage.set('Invalid email or password.');
           }
           else if (error.status === 0) {

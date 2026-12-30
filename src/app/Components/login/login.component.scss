@@ -35,3 +35,66 @@ form button {
 .success {
   color: #166534;
 }
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: #e5e7eb;
+}
+
+.google-auth-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.google-button-container {
+  display: flex;
+  justify-content: center;
+}
+
+.google-button-disabled {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.google-link-panel {
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background-color: #f9fafb;
+}
+
+.google-link-panel h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.google-link-description {
+  margin: 0 0 16px;
+  color: #6b7280;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.google-status {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.google-cancel-button {
+  margin-top: 8px;
+}

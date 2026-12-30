@@ -4,6 +4,7 @@ import { Observable, finalize, firstValueFrom, shareReplay, tap } from 'rxjs';
 import { SignUpRequest, SignUpResponse, VerifyEmailResponse } from '../models/auth-models';
 import { AuthResponse,LoginRequest,UserProfile } from '../models/auth-models';
 import { environment } from '../../environments/environment';
+import { ExternalNonceResponse,ExternalLoginRequest} from '../models/auth-models';
 
 @Injectable({
   providedIn: 'root',
@@ -30,6 +31,24 @@ export class AuthService {
       .post<AuthResponse>(`${this.apiUrl}/login`, credentials)
       .pipe(tap((response) => this.storeSession(response)));
   }
+
+  generateGoogleNonce(): Observable<ExternalNonceResponse> {
+  return this.http.post<ExternalNonceResponse>(
+    `${this.apiUrl}/google/nonce`,
+    null
+  );
+}
+
+googleLogin(request: ExternalLoginRequest): Observable<AuthResponse> {
+  return this.http
+    .post<AuthResponse>(
+      `${this.apiUrl}/google/login`,
+      request
+    )
+    .pipe(
+      tap((response) => this.storeSession(response))
+    );
+}
 
   // Starts account registration; the backend sends an email verification link.
   signup(request: SignUpRequest): Observable<SignUpResponse> {

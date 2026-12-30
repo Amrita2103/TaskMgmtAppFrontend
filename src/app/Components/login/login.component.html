@@ -48,13 +48,144 @@
 
         </div>
 
-        <button type="submit" [disabled]="isSubmitting()">
-            {{isSubmitting() ? 'Logging in...' : 'Log in'}}
-        </button>
+       <button
+     type="submit"
+    [disabled]="isSubmitting() || isGoogleLoading()">
+
+    {{isSubmitting() ? 'Logging in...' : 'Log in'}}
+
+</button>
         @if (errorMessage()) { <p class="error">{{ errorMessage() }}</p> }
         @if (successMessage()) { <p class="success">{{ successMessage() }}</p> }
 
     </form>
+    <!-- External authentication -->
+
+<div class="auth-divider">
+    <span>OR</span>
+</div>
+
+<div class="google-auth-section">
+
+    @if (requiresGooglePassword()) {
+
+        <div class="google-link-panel">
+
+            <h3>Link your Google account</h3>
+
+            <p class="google-link-description">
+                Verify your existing TaskFlow password
+                before linking your Google account.
+            </p>
+
+            <div class="form-group">
+
+                <label for="googlePassword">
+                    TaskFlow password
+                </label>
+
+                <input
+                    id="googlePassword"
+                    type="password"
+                    [formControl]="googlePassword"
+                    placeholder="Enter your TaskFlow password"
+                    autocomplete="current-password" />
+
+                @if (
+                    googlePassword.touched &&
+                    googlePassword.hasError('required')
+                ) {
+                    <small class="error">
+                        Password is required.
+                    </small>
+                }
+
+            </div>
+
+            @if (!isGoogleReady()) {
+
+                <button
+                    type="button"
+                    [disabled]="
+                        googlePassword.invalid ||
+                        isGoogleLoading() ||
+                        isSubmitting()
+                    "
+                    (click)="initializeGoogleSignIn()">
+
+                    Continue linking
+
+                </button>
+
+            } @else {
+
+                <p class="google-link-description">
+                    Select the same Google account again
+                    to complete linking.
+                </p>
+
+            }
+
+            <button
+                type="button"
+                class="google-cancel-button"
+                [disabled]="isGoogleLoading() || isSubmitting()"
+                (click)="cancelGoogleLinking()">
+
+                Cancel
+
+            </button>
+
+        </div>
+
+    }
+
+    <!-- Google renders its official button here -->
+    <div
+        class="google-button-container"
+        [class.google-button-disabled]="
+            isSubmitting() || isGoogleLoading()
+        "
+        [attr.inert]="
+            isSubmitting() || isGoogleLoading() ? '' : null
+        "
+        #googleButton>
+    </div>
+
+    @if (isGoogleLoading()) {
+
+        <p class="google-status">
+            Processing Google sign-in...
+        </p>
+
+    }
+
+    @if (
+        !isGoogleReady() &&
+        !isGoogleLoading() &&
+        !requiresGooglePassword()
+    ) {
+
+        <button
+            type="button"
+            [disabled]="isSubmitting()"
+            (click)="initializeGoogleSignIn()">
+
+            Retry Google sign-in
+
+        </button>
+
+    }
+
+    @if (googleErrorMessage()) {
+
+        <p class="error" role="alert">
+            {{ googleErrorMessage() }}
+        </p>
+
+    }
+
+</div>
     <app-resend-verification />
     <p class="auth-switch">Don't have an account? <a routerLink="/signup">Sign up</a></p>
 

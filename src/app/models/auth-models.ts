@@ -40,4 +40,15 @@ export interface ApiProblem {
   status?: number;
   detail?: string; // used by our 409 and 500 responses
   errors?: Record<string, string[]>; // used by 400 validation responses
+   code?: string;
+}
+
+export interface ExternalNonceResponse {
+  nonce: string;
+  expiresAtUtc: string;
+}
+
+export interface ExternalLoginRequest {
+  credential: string;
+  password?: string;
 }
